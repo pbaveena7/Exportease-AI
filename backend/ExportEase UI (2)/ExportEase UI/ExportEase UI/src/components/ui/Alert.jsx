@@ -4,29 +4,29 @@ import { cn } from '../../lib/cn';
 
 const variants = {
   info: {
-    container: 'bg-indigo-950/50/80 border-indigo-900/50 text-blue-900',
+    container: 'bg-blue-500/10 border-blue-500/30 text-[var(--text-primary)]',
     icon: Info,
-    iconColor: 'text-[#1746D2]',
+    iconColor: 'text-blue-400',
   },
   success: {
-    container: 'bg-emerald-50/80 border-emerald-200 text-emerald-900',
+    container: 'bg-emerald-500/10 border-emerald-500/30 text-[var(--text-primary)]',
     icon: CheckCircle2,
-    iconColor: 'text-emerald-600',
+    iconColor: 'text-emerald-400',
   },
   warning: {
-    container: 'bg-amber-50/80 border-amber-200 text-amber-900',
+    container: 'bg-amber-500/10 border-amber-500/30 text-[var(--text-primary)]',
     icon: AlertTriangle,
-    iconColor: 'text-amber-600',
+    iconColor: 'text-amber-400',
   },
   error: {
-    container: 'bg-red-50/80 border-red-200 text-red-900',
+    container: 'bg-rose-500/10 border-rose-500/30 text-[var(--text-primary)]',
     icon: AlertOctagon,
-    iconColor: 'text-red-600',
+    iconColor: 'text-rose-400',
   },
   ai: {
-    container: 'bg-indigo-950/50/90 border-indigo-900/50 text-[var(--color-primary)]',
+    container: 'bg-indigo-500/10 border-indigo-500/30 text-[var(--text-primary)]',
     icon: Sparkles,
-    iconColor: 'text-[#1746D2]',
+    iconColor: 'text-blue-400',
   },
 };
 

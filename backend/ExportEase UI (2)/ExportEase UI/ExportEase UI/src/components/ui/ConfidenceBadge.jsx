@@ -10,20 +10,20 @@ export default function ConfidenceBadge({
 }) {
   const numericScore = typeof score === 'number' ? score : parseInt(score, 10) || 0;
 
-  let colorClasses = 'bg-indigo-950/50 text-[#1746D2] border-indigo-900/50';
+  let colorClasses = 'bg-blue-500/15 text-blue-400 border-blue-500/30';
   let Icon = ShieldCheck;
 
   if (numericScore >= 90) {
-    colorClasses = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+    colorClasses = 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30 font-bold';
     Icon = ShieldCheck;
   } else if (numericScore >= 70) {
-    colorClasses = 'bg-indigo-950/50 text-[#1746D2] border-indigo-900/50';
+    colorClasses = 'bg-blue-500/15 text-blue-400 border-blue-500/30 font-bold';
     Icon = ShieldCheck;
   } else if (numericScore >= 50) {
-    colorClasses = 'bg-amber-50 text-amber-800 border-amber-200';
+    colorClasses = 'bg-amber-500/15 text-amber-400 border-amber-500/30 font-bold';
     Icon = AlertTriangle;
   } else {
-    colorClasses = 'bg-red-50 text-red-700 border-red-200';
+    colorClasses = 'bg-rose-500/15 text-rose-400 border-rose-500/30 font-bold';
     Icon = AlertCircle;
   }
 

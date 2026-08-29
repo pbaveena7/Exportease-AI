@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* ── Global base font scale: 16px → 16.5px (increases all rem-based text by 0.5px) ── */
+html {
+  font-size: 16.5px;
+}
+
 @theme {
   --color-primary: var(--text-primary);
   --color-secondary: var(--text-secondary);
@@ -32,19 +37,19 @@
   --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  /* Base Font Size — standard, crisp, professional */
-  --font-size-base: 16px;
+  /* Base Font Size — one size lower (14px enterprise compact) */
+  --font-size-base: 14px;
 
   /* Type Scale */
-  --text-xs:   0.75rem;    /* 12px */
-  --text-sm:   0.875rem;   /* 14px */
-  --text-base: 1rem;       /* 16px */
-  --text-lg:   1.125rem;   /* 18px */
-  --text-xl:   1.25rem;    /* 20px */
-  --text-2xl:  1.5rem;     /* 24px */
-  --text-3xl:  1.875rem;   /* 30px */
-  --text-4xl:  2.25rem;    /* 36px */
-  --text-5xl:  3rem;       /* 48px */
+  --text-xs:   0.75rem;    /* 10.5px */
+  --text-sm:   0.875rem;   /* 12.25px */
+  --text-base: 1rem;       /* 14px */
+  --text-lg:   1.125rem;   /* 15.75px */
+  --text-xl:   1.25rem;    /* 17.5px */
+  --text-2xl:  1.5rem;     /* 21px */
+  --text-3xl:  1.875rem;   /* 26.25px */
+  --text-4xl:  2.25rem;    /* 31.5px */
+  --text-5xl:  3rem;       /* 42px */
 
   /* Line heights — improved breathing room */
   --leading-tight:  1.2;
@@ -70,54 +75,54 @@
 
 /* ─── Cinematic Dark (Default) ───────────────────────────────────────────── */
 :root, [data-theme="cinematic-dark"] {
-  --bg-app: rgba(4, 9, 26, 0.35); /* Translucent to show animated bg */
-  --bg-sidebar: rgba(10, 16, 38, 0.6);
-  --bg-header:  rgba(10, 16, 38, 0.72);
+  --bg-app: rgba(4, 9, 26, 0.4); /* Translucent to show animated bg */
+  --bg-sidebar: rgba(8, 14, 36, 0.85);
+  --bg-header:  rgba(8, 14, 36, 0.88);
 
-  --surface-base:       rgba(12, 18, 46, 0.7);
-  --surface-card:       rgba(14, 21, 52, 0.82);
-  --surface-card-hover: rgba(20, 30, 68, 0.92);
-  --surface-raised:     rgba(26, 36, 74, 0.95);
-  --surface-subtle:     rgba(255, 255, 255, 0.04);
-  --surface-overlay:    rgba(4, 9, 26, 0.92);
+  --surface-base:       rgba(10, 16, 42, 0.85);
+  --surface-card:       rgba(13, 20, 50, 0.90);
+  --surface-card-hover: rgba(18, 28, 66, 0.96);
+  --surface-raised:     rgba(24, 35, 78, 0.98);
+  --surface-subtle:     rgba(255, 255, 255, 0.06);
+  --surface-overlay:    rgba(3, 7, 22, 0.96);
 
-  --border-subtle: rgba(255, 255, 255, 0.10);
-  --border-medium: rgba(255, 255, 255, 0.20);
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-medium: rgba(255, 255, 255, 0.25);
   --border-active: #60a5fa;
   --border-focus:  #93c5fd;
 
-  /* ✦ High-visibility text */
-  --text-primary:   #f0f6ff;          /* near-white with a blue tint */
-  --text-secondary: #c8d8f0;          /* bright slate-blue */
-  --text-muted:     #8fafd4;          /* readable muted blue */
-  --text-accent:    #60a5fa;          /* vivid blue accent */
-  --text-highlight: #ffffff;          /* pure white for emphasis */
+  /* ✦ Ultra-High Visibility Contrast Text */
+  --text-primary:   #ffffff;          /* Pure brilliant white for maximum contrast */
+  --text-secondary: #e2e8f0;          /* Crisp high-luminance light slate */
+  --text-muted:     #94a3b8;          /* Bright readable light-slate */
+  --text-accent:    #60a5fa;          /* Vivid luminous blue accent */
+  --text-highlight: #ffffff;          /* Pure white for emphasis */
 
   color-scheme: dark;
 }
 
 /* ─── Enterprise Light ───────────────────────────────────────────────────── */
 [data-theme="enterprise-light"] {
-  --bg-app:    #f4f7fb;
+  --bg-app:    #f8fafc;
   --bg-sidebar: #ffffff;
-  --bg-header:  rgba(255, 255, 255, 0.95);
+  --bg-header:  rgba(255, 255, 255, 0.96);
 
   --surface-base:       #ffffff;
   --surface-card:       #ffffff;
-  --surface-card-hover: #f0f5ff;
+  --surface-card-hover: #f1f5f9;
   --surface-raised:     #ffffff;
-  --surface-subtle:     #eef2f9;
-  --surface-overlay:    rgba(255, 255, 255, 0.95);
+  --surface-subtle:     #f1f5f9;
+  --surface-overlay:    rgba(255, 255, 255, 0.98);
 
-  --border-subtle: #dde4f0;
-  --border-medium: #b8c8e0;
-  --border-active: #2558e8;
+  --border-subtle: #cbd5e1;
+  --border-medium: #94a3b8;
+  --border-active: #2563eb;
   --border-focus:  #3b82f6;
 
-  --text-primary:   #0c1a3a;   /* very dark navy — max contrast */
-  --text-secondary: #1e3a5f;   /* rich dark blue */
-  --text-muted:     #4a6080;   /* visible medium blue-grey */
-  --text-accent:    #2558e8;
+  --text-primary:   #020617;   /* Pitch dark slate — 16:1 contrast ratio */
+  --text-secondary: #1e293b;   /* Deep charcoal slate */
+  --text-muted:     #475569;   /* High-visibility medium-dark slate */
+  --text-accent:    #1d4ed8;
   --text-highlight: #000000;
 
   color-scheme: light;
@@ -125,25 +130,25 @@
 
 /* ─── Ocean Blue ─────────────────────────────────────────────────────────── */
 [data-theme="ocean-blue"] {
-  --bg-app: rgba(2, 14, 32, 0.35); /* Translucent to show animated bg */
-  --bg-sidebar: rgba(8, 28, 60, 0.55);
-  --bg-header:  rgba(8, 28, 60, 0.65);
+  --bg-app: rgba(2, 14, 32, 0.4); /* Translucent to show animated bg */
+  --bg-sidebar: rgba(6, 24, 54, 0.85);
+  --bg-header:  rgba(6, 24, 54, 0.88);
 
-  --surface-base:       rgba(10, 32, 70, 0.72);
-  --surface-card:       rgba(12, 36, 80, 0.84);
-  --surface-card-hover: rgba(18, 50, 105, 0.92);
-  --surface-raised:     rgba(24, 62, 126, 0.96);
-  --surface-subtle:     rgba(255, 255, 255, 0.05);
-  --surface-overlay:    rgba(2, 14, 32, 0.93);
+  --surface-base:       rgba(8, 28, 62, 0.85);
+  --surface-card:       rgba(10, 34, 74, 0.90);
+  --surface-card-hover: rgba(14, 44, 94, 0.96);
+  --surface-raised:     rgba(20, 54, 112, 0.98);
+  --surface-subtle:     rgba(255, 255, 255, 0.06);
+  --surface-overlay:    rgba(2, 12, 28, 0.96);
 
-  --border-subtle: rgba(147, 210, 255, 0.18);
-  --border-medium: rgba(147, 210, 255, 0.32);
+  --border-subtle: rgba(147, 210, 255, 0.22);
+  --border-medium: rgba(147, 210, 255, 0.38);
   --border-active: #38bdf8;
   --border-focus:  #7dd3fc;
 
-  --text-primary:   #e8f4ff;
-  --text-secondary: #a8d4f8;
-  --text-muted:     #72b0e8;
+  --text-primary:   #ffffff;
+  --text-secondary: #e0f2fe;
+  --text-muted:     #93c5fd;
   --text-accent:    #38bdf8;
   --text-highlight: #ffffff;
 
@@ -152,25 +157,25 @@
 
 /* ─── Emerald Forest ─────────────────────────────────────────────────────── */
 [data-theme="emerald-forest"] {
-  --bg-app: rgba(1, 20, 14, 0.35); /* Translucent to show animated bg */
-  --bg-sidebar: rgba(3, 34, 22, 0.55);
-  --bg-header:  rgba(3, 34, 22, 0.65);
+  --bg-app: rgba(1, 20, 14, 0.4); /* Translucent to show animated bg */
+  --bg-sidebar: rgba(2, 30, 20, 0.85);
+  --bg-header:  rgba(2, 30, 20, 0.88);
 
-  --surface-base:       rgba(4, 40, 26, 0.72);
-  --surface-card:       rgba(5, 48, 32, 0.84);
-  --surface-card-hover: rgba(7, 66, 44, 0.92);
-  --surface-raised:     rgba(9, 84, 56, 0.96);
-  --surface-subtle:     rgba(255, 255, 255, 0.04);
-  --surface-overlay:    rgba(1, 20, 14, 0.93);
+  --surface-base:       rgba(3, 36, 24, 0.85);
+  --surface-card:       rgba(4, 44, 30, 0.90);
+  --surface-card-hover: rgba(6, 58, 40, 0.96);
+  --surface-raised:     rgba(8, 74, 50, 0.98);
+  --surface-subtle:     rgba(255, 255, 255, 0.06);
+  --surface-overlay:    rgba(1, 16, 12, 0.96);
 
-  --border-subtle: rgba(110, 231, 183, 0.18);
-  --border-medium: rgba(110, 231, 183, 0.32);
+  --border-subtle: rgba(110, 231, 183, 0.22);
+  --border-medium: rgba(110, 231, 183, 0.38);
   --border-active: #34d399;
   --border-focus:  #6ee7b7;
 
-  --text-primary:   #e0faf0;
-  --text-secondary: #a0e8c8;
-  --text-muted:     #62c8a0;
+  --text-primary:   #ffffff;
+  --text-secondary: #d1fae5;
+  --text-muted:     #6ee7b7;
   --text-accent:    #34d399;
   --text-highlight: #ffffff;
 
@@ -179,26 +184,26 @@
 
 /* ─── Executive Slate ────────────────────────────────────────────────────── */
 [data-theme="executive-slate"] {
-  --bg-app: rgba(10, 16, 32, 0.35); /* Translucent to show animated bg */
-  --bg-sidebar: rgba(20, 32, 54, 0.55);
-  --bg-header:  rgba(20, 32, 54, 0.65);
+  --bg-app: rgba(10, 16, 32, 0.4); /* Translucent to show animated bg */
+  --bg-sidebar: rgba(15, 23, 42, 0.85);
+  --bg-header:  rgba(15, 23, 42, 0.88);
 
-  --surface-base:       rgba(24, 36, 60, 0.72);
-  --surface-card:       rgba(28, 42, 70, 0.84);
-  --surface-card-hover: rgba(42, 58, 90, 0.92);
-  --surface-raised:     rgba(56, 74, 110, 0.96);
-  --surface-subtle:     rgba(255, 255, 255, 0.05);
-  --surface-overlay:    rgba(10, 16, 32, 0.93);
+  --surface-base:       rgba(20, 30, 52, 0.85);
+  --surface-card:       rgba(24, 36, 62, 0.90);
+  --surface-card-hover: rgba(34, 48, 80, 0.96);
+  --surface-raised:     rgba(46, 62, 98, 0.98);
+  --surface-subtle:     rgba(255, 255, 255, 0.06);
+  --surface-overlay:    rgba(8, 12, 24, 0.96);
 
-  --border-subtle: rgba(200, 215, 240, 0.12);
-  --border-medium: rgba(200, 215, 240, 0.22);
+  --border-subtle: rgba(200, 215, 240, 0.18);
+  --border-medium: rgba(200, 215, 240, 0.30);
   --border-active: #94a3b8;
   --border-focus:  #cbd5e1;
 
-  --text-primary:   #f0f4fc;
-  --text-secondary: #c4d0e8;
-  --text-muted:     #8ea0c0;
-  --text-accent:    #a5b8d8;
+  --text-primary:   #ffffff;
+  --text-secondary: #e2e8f0;
+  --text-muted:     #94a3b8;
+  --text-accent:    #93c5fd;
   --text-highlight: #ffffff;
 
   color-scheme: dark;
@@ -206,26 +211,26 @@
 
 /* ─── Corporate Light ────────────────────────────────────────────────────── */
 [data-theme="corporate-light"] {
-  --bg-app:    #eef2f8;
+  --bg-app:    #f1f5f9;
   --bg-sidebar: #ffffff;
-  --bg-header:  rgba(255, 255, 255, 0.95);
+  --bg-header:  rgba(255, 255, 255, 0.96);
 
   --surface-base:       #ffffff;
   --surface-card:       #ffffff;
-  --surface-card-hover: #f0f4ff;
+  --surface-card-hover: #f1f5f9;
   --surface-raised:     #ffffff;
-  --surface-subtle:     #e4eaf5;
-  --surface-overlay:    rgba(255, 255, 255, 0.95);
+  --surface-subtle:     #e2e8f0;
+  --surface-overlay:    rgba(255, 255, 255, 0.98);
 
-  --border-subtle: #d0daea;
-  --border-medium: #a0b0cc;
-  --border-active: #3b82f6;
-  --border-focus:  #2563eb;
+  --border-subtle: #cbd5e1;
+  --border-medium: #94a3b8;
+  --border-active: #2563eb;
+  --border-focus:  #1d4ed8;
 
-  --text-primary:   #0c1630;
-  --text-secondary: #1e304e;
-  --text-muted:     #3d5270;
-  --text-accent:    #2558e8;
+  --text-primary:   #020617;   /* High contrast midnight black */
+  --text-secondary: #1e293b;   /* Slate charcoal */
+  --text-muted:     #475569;   /* Crisp readable slate */
+  --text-accent:    #1d4ed8;
   --text-highlight: #000000;
 
   color-scheme: light;
@@ -238,7 +243,7 @@
 
 html {
   font-family: var(--font-sans);
-  font-size: var(--font-size-base);       /* ← 18px base — one size up */
+  font-size: var(--font-size-base);       /* ← 14px base — one size lower */
   line-height: var(--leading-normal);
   background-color: var(--bg-app);
   color: var(--text-primary);
@@ -255,7 +260,7 @@ body {
   overflow-x: hidden;
   background-color: var(--bg-app);
   color: var(--text-primary);
-  font-size: 1rem;               /* inherits 16px from html */
+  font-size: 1rem;               /* inherits 14px from html */
   line-height: var(--leading-normal);
   font-weight: 400;              /* enforce clean normal weight */
   letter-spacing: var(--tracking-normal);

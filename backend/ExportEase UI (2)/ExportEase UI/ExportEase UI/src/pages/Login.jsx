@@ -4,7 +4,6 @@
  * Full sync with AuthContext -> authService -> backend /api/v1/auth
  * ============================================================
  */
-
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -14,6 +13,7 @@ import {
   ChevronRight, AlertCircle, CheckCircle2, Loader2,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { CinematicBackground } from "../components/layout";
 
 /* Animation Variants */
 const PAGE_ENTER = {
@@ -43,17 +43,6 @@ const STAT_ITEM = {
   animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
 };
 
-function Particle({ style }) {
-  return (
-    <motion.div
-      className="absolute rounded-full pointer-events-none"
-      style={style}
-      animate={{ y: [0, -30, 0], opacity: [0.3, 0.7, 0.3], scale: [1, 1.2, 1] }}
-      transition={{ duration: style.dur, repeat: Infinity, delay: style.del, ease: "easeInOut" }}
-    />
-  );
-}
-
 function AnimatedInput({ id, type = "text", placeholder, value, onChange, icon: Icon, error, rightElement, disabled }) {
   const [focused, setFocused] = useState(false);
   return (
@@ -62,20 +51,20 @@ function AnimatedInput({ id, type = "text", placeholder, value, onChange, icon: 
         className="absolute inset-0 rounded-xl transition-all duration-300 pointer-events-none"
         style={{
           background: focused ? "linear-gradient(135deg, rgba(23,70,210,0.15), rgba(59,130,246,0.08))" : "transparent",
-          border: `1px solid ${focused ? "rgba(59,130,246,0.6)" : error ? "rgba(220,38,38,0.5)" : "rgba(255,255,255,0.12)"}`,
+          border: `1px solid ${focused ? "rgba(59,130,246,0.6)" : error ? "rgba(220,38,38,0.5)" : "var(--color-border-medium)"}`,
           boxShadow: focused ? "0 0 0 3px rgba(59,130,246,0.15), inset 0 1px 0 rgba(255,255,255,0.08)" : "none",
         }}
       />
       <div className="relative flex items-center">
         {Icon && (
           <div className="absolute left-4 pointer-events-none">
-            <Icon size={16} style={{ color: focused ? "#60a5fa" : error ? "#f87171" : "rgba(255,255,255,0.4)" }} className="transition-colors duration-200" />
+            <Icon size={16} style={{ color: focused ? "#60a5fa" : error ? "#f87171" : "var(--color-muted)" }} className="transition-colors duration-200" />
           </div>
         )}
         <input
           id={id} type={type} placeholder={placeholder} value={value} onChange={onChange}
           disabled={disabled} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
-          className="w-full bg-transparent py-3.5 pr-4 text-sm text-primary placeholder-white/30 focus:outline-none disabled:opacity-50"
+          className="w-full bg-transparent py-3.5 pr-4 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none disabled:opacity-50 font-medium"
           style={{ paddingLeft: Icon ? "2.75rem" : "1rem" }}
         />
         {rightElement && <div className="absolute right-4">{rightElement}</div>}
@@ -100,40 +89,28 @@ export default function Login() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-  const [form, setForm] = useState({ email: "", password: "", fullName: "", companyName: "", confirmPassword: "" });
 
-  const particles = useRef(
-    Array.from({ length: 22 }, (_, i) => ({
-      id: i,
-      style: {
-        width: `${3 + Math.random() * 6}px`,
-        height: `${3 + Math.random() * 6}px`,
-        left: `${Math.random() * 100}%`,
-        top: `${Math.random() * 100}%`,
-        dur: 3 + Math.random() * 4,
-        del: Math.random() * 3,
-        background: i % 3 === 0 ? "rgba(251,191,36,0.6)" : i % 3 === 1 ? "rgba(59,130,246,0.5)" : "rgba(255,255,255,0.25)",
-      },
-    }))
-  ).current;
+  const [form, setForm] = useState({
+    email: "",
+    password: "",
+    fullName: "",
+    companyName: "",
+    confirmPassword: "",
+  });
 
-  useEffect(() => {
-    if (isAuthenticated) {
-      const from = location.state?.from || "/";
-      navigate(from, { replace: true });
-    }
-  }, [isAuthenticated, navigate, location]);
-
-  const handleChange = (field) => (e) => { setForm((p) => ({ ...p, [field]: e.target.value })); setError(""); };
+  const handleChange = (field) => (e) => {
+    setForm((prev) => ({ ...prev, [field]: e.target.value }));
+    if (error) setError("");
+  };
 
   const validate = () => {
-    if (!form.email.trim()) return "Email is required.";
-    if (!/\S+@\S+\.\S+/.test(form.email)) return "Enter a valid email address.";
-    if (!form.password) return "Password is required.";
-    if (form.password.length < 6) return "Password must be at least 6 characters.";
+    if (!form.email) return "Email is required";
+    if (!/\S+@\S+\.\S+/.test(form.email)) return "Enter a valid email address";
+    if (!form.password) return "Password is required";
+    if (form.password.length < 6) return "Password must be at least 6 characters";
     if (mode === "register") {
-      if (!form.fullName.trim()) return "Full name is required.";
-      if (form.password !== form.confirmPassword) return "Passwords do not match.";
+      if (!form.fullName) return "Full name is required";
+      if (form.password !== form.confirmPassword) return "Passwords do not match";
     }
     return null;
   };
@@ -172,60 +149,55 @@ export default function Login() {
 
   return (
     <motion.div className="relative min-h-screen w-full flex overflow-hidden" style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }} {...PAGE_ENTER}>
-      {/* Background */}
-      <div className="absolute inset-0 z-0">
-        <img src="/login_bg.jpg" alt="" className="w-full h-full object-cover" style={{ filter: "brightness(0.5) saturate(1.1)" }} />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(110deg, rgba(5,10,30,0.93) 0%, rgba(5,10,30,0.65) 50%, rgba(5,10,30,0.4) 100%)" }} />
-        <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.5) 100%)" }} />
-        {particles.map((p) => <Particle key={p.id} style={p.style} />)}
-      </div>
+      {/* Cinematic Adaptive Background */}
+      <CinematicBackground />
 
       {/* Left Hero */}
       <div className="relative z-10 hidden lg:flex flex-col justify-between w-[55%] p-14">
         <motion.div className="flex items-center gap-3" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.1 }}>
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: "linear-gradient(135deg, #1746d2, #3b82f6)" }}>
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20" style={{ background: "linear-gradient(135deg, #1746d2, #3b82f6)" }}>
             <Compass size={20} color="white" />
           </div>
           <div>
-            <span className="text-primary font-bold text-lg tracking-tight">ExportEase</span>
+            <span className="text-[var(--text-primary)] font-bold text-lg tracking-tight">ExportEase</span>
             <span className="ml-1.5 text-xs font-semibold px-1.5 py-0.5 rounded-md" style={{ background: "rgba(251,191,36,0.2)", color: "#fbbf24", border: "1px solid rgba(251,191,36,0.3)" }}>AI</span>
           </div>
         </motion.div>
 
         <div className="space-y-8">
           <motion.div className="space-y-5" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3 }}>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold" style={{ background: "rgba(23,70,210,0.2)", color: "#93c5fd", border: "1px solid rgba(59,130,246,0.25)" }}>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold" style={{ background: "rgba(23,70,210,0.25)", color: "#93c5fa", border: "1px solid rgba(59,130,246,0.35)" }}>
               <Sparkles size={12} />AI-Powered Export Intelligence
             </div>
-            <h1 className="text-5xl font-extrabold leading-tight text-primary tracking-tight">
+            <h1 className="text-5xl font-extrabold leading-tight text-[var(--text-primary)] tracking-tight">
               Your gateway to<br />
               <span style={{ background: "linear-gradient(90deg, #60a5fa, #fbbf24)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>global markets</span>
             </h1>
-            <p className="text-primary/55 text-lg leading-relaxed max-w-md">
+            <p className="text-[var(--text-secondary)] text-lg leading-relaxed max-w-md font-medium">
               Empower your MSME with real-time trade intelligence, automated compliance, and AI-driven export roadmaps tailored for Indian exporters.
             </p>
           </motion.div>
 
           <motion.div className="grid grid-cols-3 gap-4" variants={STAT_STAGGER} initial="initial" animate="animate">
             {STATS.map(({ icon: Icon, label, value }) => (
-              <motion.div key={label} variants={STAT_ITEM} className="rounded-2xl p-4" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", backdropFilter: "blur(12px)" }}>
+              <motion.div key={label} variants={STAT_ITEM} className="rounded-2xl p-4 bg-[var(--surface-card)] border border-[var(--border-medium)] backdrop-blur-xl shadow-lg">
                 <Icon size={18} style={{ color: "#60a5fa", marginBottom: "8px" }} />
-                <div className="text-2xl font-extrabold text-primary tabular-nums">{value}</div>
-                <div className="text-xs text-primary/40 mt-0.5">{label}</div>
+                <div className="text-2xl font-extrabold text-[var(--text-primary)] tabular-nums">{value}</div>
+                <div className="text-xs text-[var(--text-muted)] font-medium mt-0.5">{label}</div>
               </motion.div>
             ))}
           </motion.div>
 
           <motion.div className="space-y-2.5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1, duration: 0.6 }}>
             {["HS Code Finder with AI classification", "Automated compliance & document generation", "Live market intelligence across 180+ countries"].map((feat) => (
-              <div key={feat} className="flex items-center gap-2.5 text-sm text-primary/60">
+              <div key={feat} className="flex items-center gap-2.5 text-sm text-[var(--text-secondary)] font-medium">
                 <CheckCircle2 size={15} style={{ color: "#34d399", flexShrink: 0 }} />{feat}
               </div>
             ))}
           </motion.div>
         </div>
 
-        <motion.div className="text-primary/25 text-xs" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3 }}>
+        <motion.div className="text-[var(--text-muted)] text-xs font-medium" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3 }}>
           © 2026 ExportEase AI · Trusted by 12,000+ Indian MSMEs
         </motion.div>
       </div>
@@ -233,17 +205,17 @@ export default function Login() {
       {/* Right Form */}
       <div className="relative z-10 flex flex-col items-center justify-center w-full lg:w-[45%] p-6 sm:p-10">
         <motion.div className="flex lg:hidden items-center gap-2 mb-8" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.2 }}>
-          <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: "linear-gradient(135deg, #1746d2, #3b82f6)" }}><Compass size={18} color="white" /></div>
-          <span className="text-primary font-bold text-lg">ExportEase AI</span>
+          <div className="w-9 h-9 rounded-xl flex items-center justify-center shadow-md shadow-blue-500/20" style={{ background: "linear-gradient(135deg, #1746d2, #3b82f6)" }}><Compass size={18} color="white" /></div>
+          <span className="text-[var(--text-primary)] font-bold text-lg">ExportEase AI</span>
         </motion.div>
 
-        <motion.div className="w-full max-w-md rounded-3xl p-8 sm:p-10" style={{ background: "rgba(12,18,42,0.78)", border: "1px solid rgba(255,255,255,0.1)", backdropFilter: "blur(28px)", boxShadow: "0 32px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.07)" }} {...CARD_ENTER}>
+        <motion.div className="w-full max-w-md rounded-3xl p-8 sm:p-10 bg-[var(--surface-card)] border border-[var(--border-medium)] backdrop-blur-2xl shadow-2xl" {...CARD_ENTER}>
           {/* Tab switcher */}
-          <div className="flex rounded-xl p-1 mb-8" style={{ background: "rgba(255,255,255,0.06)" }}>
+          <div className="flex rounded-xl p-1 mb-8 bg-[var(--surface-subtle)] border border-[var(--border-subtle)]">
             {["login", "register"].map((tab) => (
               <button key={tab} onClick={() => { setMode(tab); setError(""); setSuccess(""); }}
-                className="flex-1 py-2.5 text-sm font-semibold rounded-lg capitalize transition-all duration-300"
-                style={{ background: mode === tab ? "linear-gradient(135deg, #1746d2, #2563eb)" : "transparent", color: mode === tab ? "#fff" : "rgba(255,255,255,0.45)", boxShadow: mode === tab ? "0 4px 16px rgba(23,70,210,0.4)" : "none" }}>
+                className="flex-1 py-2.5 text-sm font-semibold rounded-lg capitalize transition-all duration-300 cursor-pointer"
+                style={{ background: mode === tab ? "linear-gradient(135deg, #1746d2, #2563eb)" : "transparent", color: mode === tab ? "#fff" : "var(--color-muted)", boxShadow: mode === tab ? "0 4px 16px rgba(23,70,210,0.4)" : "none" }}>
                 {tab === "login" ? "Sign In" : "Create Account"}
               </button>
             ))}
@@ -251,8 +223,8 @@ export default function Login() {
 
           <AnimatePresence mode="wait">
             <motion.div key={mode} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.25 }} className="mb-7">
-              <h2 className="text-2xl font-extrabold text-primary tracking-tight">{mode === "login" ? "Welcome back" : "Start your export journey"}</h2>
-              <p className="text-primary/40 text-sm mt-1.5">{mode === "login" ? "Sign in to your ExportEase AI dashboard" : "Create your free account and go global"}</p>
+              <h2 className="text-2xl font-extrabold text-[var(--text-primary)] tracking-tight">{mode === "login" ? "Welcome back" : "Start your export journey"}</h2>
+              <p className="text-[var(--text-secondary)] text-sm font-medium mt-1.5">{mode === "login" ? "Sign in to your ExportEase AI dashboard" : "Create your free account and go global"}</p>
             </motion.div>
           </AnimatePresence>
 

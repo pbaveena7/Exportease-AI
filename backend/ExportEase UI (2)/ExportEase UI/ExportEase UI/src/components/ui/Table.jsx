@@ -3,7 +3,7 @@ import { cn } from '../../lib/cn';
 
 export function Table({ children, className, ...props }) {
   return (
-    <div className={cn('w-full overflow-x-auto rounded-xl border border-[#E2E8F0] bg-[var(--color-surface-card)] backdrop-blur-md shadow-xs', className)}>
+    <div className={cn('w-full overflow-x-auto rounded-xl border border-[var(--color-border-base)] bg-[var(--color-surface-card)] backdrop-blur-xl shadow-lg', className)}>
       <table className="w-full text-xs text-left border-collapse" {...props}>
         {children}
       </table>
@@ -13,7 +13,7 @@ export function Table({ children, className, ...props }) {
 
 export function TableHeader({ children, className, ...props }) {
   return (
-    <thead className={cn('bg-[#FAFAFA] border-b border-[#E2E8F0] text-[#64748B] font-semibold select-none', className)} {...props}>
+    <thead className={cn('bg-[var(--color-surface-base)] border-b border-[var(--color-border-base)] text-[var(--text-secondary)] font-bold select-none', className)} {...props}>
       {children}
     </thead>
   );
@@ -21,7 +21,7 @@ export function TableHeader({ children, className, ...props }) {
 
 export function TableBody({ children, className, ...props }) {
   return (
-    <tbody className={cn('divide-y divide-[#E2E8F0] text-[#111827]', className)} {...props}>
+    <tbody className={cn('divide-y divide-[var(--color-border-base)] text-[var(--text-primary)] font-medium', className)} {...props}>
       {children}
     </tbody>
   );
@@ -32,7 +32,7 @@ export function TableRow({ children, className, interactive = true, ...props }) 
     <tr
       className={cn(
         'transition-colors duration-150',
-        interactive && 'hover:bg-[#F8FAFC] cursor-pointer',
+        interactive && 'hover:bg-[var(--color-surface-hover)] cursor-pointer',
         className
       )}
       {...props}
@@ -44,7 +44,7 @@ export function TableRow({ children, className, interactive = true, ...props }) 
 
 export function TableHead({ children, className, ...props }) {
   return (
-    <th className={cn('p-3.5 text-xs font-semibold text-[#64748B] tracking-tight whitespace-nowrap', className)} {...props}>
+    <th className={cn('p-3.5 text-xs font-bold text-[var(--text-secondary)] tracking-tight whitespace-nowrap', className)} {...props}>
       {children}
     </th>
   );
@@ -52,7 +52,7 @@ export function TableHead({ children, className, ...props }) {
 
 export function TableCell({ children, className, ...props }) {
   return (
-    <td className={cn('p-3.5 text-xs text-[#111827] align-middle', className)} {...props}>
+    <td className={cn('p-3.5 text-xs text-[var(--text-primary)] align-middle font-medium', className)} {...props}>
       {children}
     </td>
   );

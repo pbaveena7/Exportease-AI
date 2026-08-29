@@ -2,25 +2,25 @@ import React from 'react';
 import { cn } from '../../lib/cn';
 
 const variants = {
-  default: 'bg-[var(--color-surface-base)] text-[var(--color-secondary)] border-[var(--color-border-base)]',
-  navy: 'bg-[#0B1736]/10 text-[var(--color-primary)] border-[#0B1736]/20 font-semibold',
-  primary: 'bg-indigo-950/50 text-[#1746D2] border-indigo-900/50 font-semibold',
-  success: 'bg-emerald-50 text-emerald-700 border-emerald-200 font-semibold',
-  warning: 'bg-amber-50 text-amber-800 border-amber-200 font-semibold',
-  danger: 'bg-red-50 text-red-700 border-red-200 font-semibold',
-  info: 'bg-sky-50 text-sky-700 border-sky-200 font-semibold',
-  ai: 'bg-indigo-950/50 text-[#1746D2] border-indigo-900/50 font-semibold',
+  default: 'bg-[var(--color-surface-base)] text-[var(--text-secondary)] border-[var(--color-border-base)] font-semibold',
+  navy: 'bg-blue-500/15 text-blue-400 border-blue-500/30 font-bold',
+  primary: 'bg-blue-600/20 text-blue-400 border-blue-500/40 font-bold',
+  success: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30 font-bold',
+  warning: 'bg-amber-500/15 text-amber-400 border-amber-500/30 font-bold',
+  danger: 'bg-rose-500/15 text-rose-400 border-rose-500/30 font-bold',
+  info: 'bg-sky-500/15 text-sky-400 border-sky-500/30 font-bold',
+  ai: 'bg-gradient-to-r from-blue-500/20 to-indigo-500/20 text-blue-300 border-blue-400/40 font-bold',
 };
 
 const dotColors = {
   default: 'bg-slate-400',
-  navy: 'bg-[#0B1736]',
-  primary: 'bg-[#1746D2]',
-  success: 'bg-emerald-500',
-  warning: 'bg-amber-500',
-  danger: 'bg-red-500',
-  info: 'bg-sky-500',
-  ai: 'bg-[#1746D2]',
+  navy: 'bg-blue-400',
+  primary: 'bg-blue-400',
+  success: 'bg-emerald-400',
+  warning: 'bg-amber-400',
+  danger: 'bg-rose-400',
+  info: 'bg-sky-400',
+  ai: 'bg-blue-400',
 };
 
 const sizes = {

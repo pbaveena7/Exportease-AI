@@ -11,6 +11,7 @@ import {
   Button, Card, Badge, Input,
   CircularProgress, useToast
 } from '../components/ui';
+import { CinematicBackground } from '../components/layout';
 import { DEMO_PROFILES } from '../data/demoProfiles';
 import { useAuth } from '../context/AuthContext';
 import msmeService from '../services/msmeService';
@@ -143,9 +144,12 @@ export default function Onboarding() {
 
 
   return (
-    <div className="min-h-screen bg-transparent text-primary flex flex-col font-sans px-4">
+    <div className="relative min-h-screen bg-transparent text-primary flex flex-col font-sans px-4 overflow-hidden">
+      {/* ── Cinematic Adaptive Background Layer ── */}
+      <CinematicBackground />
+
       {/* Top Bar */}
-      <div className="max-w-4xl w-full mx-auto flex items-center justify-between py-4 border-b border-base">
+      <div className="relative z-10 max-w-4xl w-full mx-auto flex items-center justify-between py-4 border-b border-[var(--color-border-base)]">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#0B1736] via-[#1746D2] to-[#2563EB] flex items-center justify-center text-primary shadow-md">
             <Compass size={18} />
@@ -164,7 +168,7 @@ export default function Onboarding() {
       </div>
 
       {/* Main Container */}
-      <div className="max-w-3xl w-full mx-auto my-8">
+      <div className="relative z-10 max-w-3xl w-full mx-auto my-8">
         {!isCompleted ? (
           <div className="space-y-6">
             {/* Stepper Indicator */}

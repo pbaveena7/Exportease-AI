@@ -30,6 +30,7 @@ import Profile from '../pages/Profile';
 import DesignSystem from '../pages/DesignSystem';
 import Onboarding from '../pages/Onboarding';
 import GlobalExportDashboard from '../pages/GlobalExportDashboard';
+
 function ProtectedRoute({ children }) {
   const { isAuthenticated } = useAuth();
   const location = useLocation();

@@ -13,27 +13,27 @@ export default function RiskBadge({
   const configs = {
     low: {
       label: 'Low Risk',
-      classes: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      classes: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30 font-bold',
       icon: ShieldCheck,
     },
     medium: {
       label: 'Medium Risk',
-      classes: 'bg-amber-50 text-amber-800 border-amber-200',
+      classes: 'bg-amber-500/15 text-amber-400 border-amber-500/30 font-bold',
       icon: AlertTriangle,
     },
     moderate: {
       label: 'Moderate Risk',
-      classes: 'bg-amber-50 text-amber-800 border-amber-200',
+      classes: 'bg-amber-500/15 text-amber-400 border-amber-500/30 font-bold',
       icon: AlertTriangle,
     },
     high: {
       label: 'High Risk',
-      classes: 'bg-red-50 text-red-700 border-red-200',
+      classes: 'bg-rose-500/15 text-rose-400 border-rose-500/30 font-bold',
       icon: AlertOctagon,
     },
     critical: {
       label: 'Critical Risk',
-      classes: 'bg-red-100 text-red-900 border-red-300 font-bold',
+      classes: 'bg-rose-600/25 text-rose-300 border-rose-500/50 font-extrabold',
       icon: AlertOctagon,
     },
   };
