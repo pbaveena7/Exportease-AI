@@ -33,6 +33,8 @@ from app.models.export_plan import ExportPlan
 from app.models.agent_run import AgentRun
 from app.models.agent_event import AgentEvent
 from app.models.citation import Citation
+from app.mcp.client import MCPClient
+from app.mcp.registry import MCPRegistry
 from app.utils.validators import generate_uuid, utc_now_iso
 from app.utils.constants import (
     WorkflowStep,
@@ -55,6 +57,12 @@ class WorkflowEngine:
     def __init__(self, ai_client, knowledge_client):
         self.ai_client = ai_client
         self.knowledge_client = knowledge_client
+        
+        # Initialize MCP Subsystem
+        self.mcp_registry = MCPRegistry()
+        # In a real app, we would await load_registry() somewhere else, 
+        # but the MCPClient handles the execution context.
+        self.mcp_client = MCPClient(registry=self.mcp_registry)
 
     # ── Workflow Initialization ───────────────────────────────
 
@@ -409,7 +417,15 @@ class WorkflowEngine:
         }
 
         handler = step_map.get(step_name)
+        
+        # If the step requires government/compliance data, inject MCP tools 
+        # into the AI request context so the AI can use them.
+        if step_name in [WorkflowStep.HS_CLASSIFICATION.value, WorkflowStep.COMPLIANCE.value, WorkflowStep.DOCUMENTS.value]:
+            request_data["mcp_tools_available"] = True
+            request_data["mcp_servers"] = ["dgft", "icegate", "cbic", "rbi"]
+            
         if handler:
+            # Let the AI orchestrator call the MCP tools via the MCP client
             return await handler(request_data)
         else:
             return await self.ai_client.general_analysis(request_data)

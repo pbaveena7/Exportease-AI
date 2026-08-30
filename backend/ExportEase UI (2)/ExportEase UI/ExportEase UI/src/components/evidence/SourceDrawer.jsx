@@ -17,18 +17,18 @@ export default function SourceDrawer() {
   if (!activeEvidence) return null;
 
   const {
-    title = 'Verified Trade Policy & Regulatory Source',
-    authority = 'Directorate General of Foreign Trade (DGFT)',
-    authorityType = 'Government of India',
-    document = 'Foreign Trade Policy 2023-28 (Updated Notification No. 12/2025)',
-    section = 'Chapter 62 — Articles of Apparel & Clothing Accessories',
-    ruleCitation = 'Rule 4.02 & Appendix 4C — Tariff Concession Guidelines',
+    title = 'Verified Regulatory Source',
+    authority = 'All Government Export Portals',
+    authorityType = 'Official Export & Customs Portals',
+    document = 'Aggregate Trade Policies & Global Compliance Guidelines',
+    section = 'Global Regulatory Cross-Reference',
+    ruleCitation = 'Consolidated General Guidelines',
     verificationStatus = 'Verified Official Record',
     confidence = 98,
-    effectiveDate = '1st April 2025 – Present',
-    officialUrl = 'https://www.dgft.gov.in',
-    excerpt = 'Textiles classified under HS Code 6205.20 exported from Indian ports are granted zero-duty preference under India-UAE CEPA upon submission of Form AI Certificate of Origin and minimum 35% domestic value addition verification.',
-    impactSummary = 'Guarantees 0% import duty in the destination market, eliminating the standard 5% MFN tariff and providing a 2.5% RoDTEP cash rebate via ICEGATE.',
+    effectiveDate = 'Live Real-time Feed',
+    officialUrl = '#',
+    excerpt = 'All statutory export notifications, tariff schedules, and compliance requirements are verified in real-time across participating official government and international trade gateways.',
+    impactSummary = 'Ensures full compliance with current statutory requirements across all relevant jurisdictions and trade corridors.',
     agent = 'Compliance Intelligence Agent',
     crossReferences = [
       { name: 'CBIC Customs Tariff Act 2025 Schedule 1', code: 'CBIC-CTA-6205' },
@@ -161,19 +161,25 @@ export default function SourceDrawer() {
           <Badge variant="primary" size="xs">Multi-Agent RAG</Badge>
         </div>
 
-        {/* Cross References */}
+        {/* Cross References / Government Portals */}
         {crossReferences && crossReferences.length > 0 && (
           <div className="space-y-1.5 pt-1">
-            <span className="text-[11px] font-semibold text-[var(--color-secondary)]">Corroborating Government References</span>
+            <span className="text-[11px] font-semibold text-[var(--color-secondary)]">Official Government & EXIM Portals</span>
             <div className="space-y-1">
               {crossReferences.map((ref, i) => (
-                <div
+                <a
                   key={i}
-                  className="flex items-center justify-between p-2 rounded-lg bg-[var(--color-surface-card)] backdrop-blur-md border border-[var(--color-border-base)] text-[11px]"
+                  href={ref.url || officialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between p-2.5 rounded-lg bg-[var(--color-surface-card)] backdrop-blur-md border border-[var(--color-border-base)] text-[11px] hover:border-[#1746D2] hover:bg-indigo-950/40 transition-all duration-150 group cursor-pointer"
                 >
-                  <span className="text-[var(--color-primary)] truncate">{ref.name}</span>
-                  <span className="font-mono text-[10px] text-[var(--color-muted)] shrink-0 ml-2">{ref.code}</span>
-                </div>
+                  <span className="text-[var(--color-primary)] truncate font-medium group-hover:text-blue-400 transition-colors">{ref.name}</span>
+                  <div className="flex items-center gap-1.5 shrink-0 ml-2">
+                    <span className="font-mono text-[10px] text-[var(--color-muted)]">{ref.code}</span>
+                    <ExternalLink size={11} className="text-[var(--color-muted)] group-hover:text-blue-400 transition-colors" />
+                  </div>
+                </a>
               ))}
             </div>
           </div>

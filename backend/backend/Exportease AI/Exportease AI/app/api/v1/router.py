@@ -25,6 +25,8 @@ from app.api.v1.certifications import router as certifications_router
 from app.api.v1.risks import router as risks_router
 from app.api.v1.market_analysis import router as market_analysis_router
 from app.api.v1.export_plans import router as export_plans_router
+from app.api.v1.synthetic_data import router as synthetic_data_router
+
 
 api_router = APIRouter()
 
@@ -47,3 +49,4 @@ api_router.include_router(hs_router, prefix="/hs", tags=["HS Classification"])
 api_router.include_router(compliance_router, prefix="/compliance", tags=["Compliance Engine"])
 api_router.include_router(health_router, tags=["Health & System"])
 api_router.include_router(audit_router, prefix="/audit", tags=["Audit Logs"])
+api_router.include_router(synthetic_data_router, prefix="/synthetic-data", tags=["Synthetic Data Gen"])

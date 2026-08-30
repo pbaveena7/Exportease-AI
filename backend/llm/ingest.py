@@ -2,16 +2,22 @@ import os
 from dotenv import load_dotenv
 from langchain_community.document_loaders import PyPDFLoader, TextLoader, DirectoryLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_openai import OpenAIEmbeddings
-from langchain_community.vectorstores import Chroma
+
+try:
+    from fastembed import TextEmbedding
+except ImportError:
+    print("Warning: fastembed not found. Please install it.")
+
+from actian_client import ActianDBClient
 
 # Load environment variables (API keys)
 load_dotenv()
 
 # Constants
-DATA_DIR = "./documents"
-CHROMA_DB_DIR = "./chroma_db"
-COLLECTION_NAME = "exportease_docs"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.join(BASE_DIR, "documents")
+COLLECTION_NAME = "exportease_docs_384"
+VECTOR_SIZE = 384
 
 def ingest_documents():
     print(f"Loading documents from {DATA_DIR}...")
@@ -49,22 +55,36 @@ def ingest_documents():
     chunks = text_splitter.split_documents(documents)
     print(f"Created {len(chunks)} chunks.")
 
-    # Initialize OpenAI Embeddings (Requires OPENAI_API_KEY in .env)
-    print("Generating embeddings and storing in ChromaDB...")
+    # Initialize FastEmbed
+    print("⏳ Loading embedding model: BAAI/bge-small-en...")
     try:
-        embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
+        embedding_model = TextEmbedding(model_name="BAAI/bge-small-en")
         
-        # Create and persist vector store
-        vectorstore = Chroma.from_documents(
-            documents=chunks,
-            embedding=embeddings,
-            persist_directory=CHROMA_DB_DIR,
-            collection_name=COLLECTION_NAME
+        texts = [chunk.page_content for chunk in chunks]
+        metadatas = [chunk.metadata for chunk in chunks]
+        
+        print("Generating local embeddings...")
+        embeddings_generator = embedding_model.embed(texts)
+        embeddings = [list(e) for e in embeddings_generator]
+        print(f"Generated {len(embeddings)} embeddings.")
+
+        # Initialize Actian VectorAI Client
+        actian = ActianDBClient(host="localhost", grpc_port=6574)
+        
+        # Ensure collection exists
+        actian.initialize_collection(collection_name=COLLECTION_NAME, vector_size=VECTOR_SIZE)
+        
+        # Upsert vectors
+        print("Inserting vectors into Actian DB...")
+        actian.upsert_vectors(
+            collection_name=COLLECTION_NAME,
+            texts=texts,
+            embeddings=embeddings,
+            metadatas=metadatas
         )
-        print(f"Successfully ingested and indexed {len(chunks)} chunks into ChromaDB at {CHROMA_DB_DIR}.")
+        print(f"SUCCESS: Ingested {len(chunks)} chunks into Actian VectorAI DB (Collection: {COLLECTION_NAME}).")
     except Exception as e:
-        print(f"Failed to create vector store: {e}")
-        print("Did you forget to add OPENAI_API_KEY to your .env file?")
+        print(f"Failed to ingest into Actian VectorAI: {e}")
 
 if __name__ == "__main__":
     ingest_documents()

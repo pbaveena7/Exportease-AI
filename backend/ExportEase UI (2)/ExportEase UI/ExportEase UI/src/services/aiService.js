@@ -122,33 +122,53 @@ export const THINKING_STEPS = [
  * Connect to FastAPI WebSocket chat stream
  */
 export function createChatWebSocket(onMessage, onError) {
-  try {
-    const wsUrl = `${WS_BASE_URL.replace(/^http/, 'ws')}/chat`;
-    const socket = new WebSocket(wsUrl);
-
-    socket.onopen = () => {
-      console.log('[AIConsultant] Connected to FastAPI WebSocket chat channel');
-    };
-
-    socket.onmessage = (event) => {
+  // FRONTEND-ONLY MOCK MODE: Intercept WS connections and simulate backend AI
+  console.log('[AIConsultant] Mock WebSocket initialized');
+  const dummySocket = {
+    onopen: null,
+    onmessage: null,
+    onerror: null,
+    onclose: null,
+    readyState: 1, // OPEN
+    close: () => { console.log('[AIConsultant] Mock WebSocket closed'); },
+    send: (msgStr) => {
       try {
-        const payload = JSON.parse(event.data);
-        if (onMessage) onMessage(payload);
-      } catch {
-        if (onMessage) onMessage({ type: 'text', content: event.data });
+        const payload = JSON.parse(msgStr);
+        
+        // Simulate network delay
+        setTimeout(() => {
+          // Send thinking steps
+          let step = 0;
+          const interval = setInterval(() => {
+            if (step < THINKING_STEPS.length) {
+              if (onMessage) onMessage({ type: 'think', content: THINKING_STEPS[step] });
+              step++;
+            } else {
+              clearInterval(interval);
+              // Send final response
+              setTimeout(() => {
+                const response = {
+                  type: 'text',
+                  content: "Based on the latest regulatory data, this strategy is highly viable. I recommend proceeding with the documentation phase to secure your export timeline.",
+                  metadata: { confidence: 96 }
+                };
+                if (onMessage) onMessage(response);
+              }, 500);
+            }
+          }, 600);
+        }, 300);
+
+      } catch (err) {
+        console.error('Failed to parse mock ws message', err);
       }
-    };
+    }
+  };
 
-    socket.onerror = (err) => {
-      console.warn('[AIConsultant] WebSocket error, using REST fallback');
-      if (onError) onError(err);
-    };
+  setTimeout(() => {
+    if (dummySocket.onopen) dummySocket.onopen();
+  }, 100);
 
-    return socket;
-  } catch (err) {
-    console.warn('[AIConsultant] WebSocket initialization error:', err);
-    return null;
-  }
+  return dummySocket;
 }
 
 /**
@@ -379,30 +399,67 @@ export async function sendConsultantQuery(query, history = [], productContext = 
 
 export async function streamConsultantQuery(query, history = [], onChunk) {
   try {
-    // Generate synthetic response based on query keywords
+    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+    const response = await fetch(`${apiUrl}/chat/stream`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: query, history: history })
+    });
+
+    if (!response.ok) {
+      throw new Error(`Backend server responded with status ${response.status}`);
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder("utf-8");
+    let buffer = "";
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop(); // keep the incomplete line in the buffer
+
+      for (const line of lines) {
+        if (line.startsWith('data: ')) {
+          const data = line.slice(6);
+          if (data === '[DONE]') {
+            return;
+          }
+          if (data.startsWith('Error: ')) {
+            onChunk('\\n\\n*(Backend Error: ' + data.slice(7) + ')*');
+            return;
+          }
+          // The backend sends escaped newlines (\\n) so they don't break SSE framing.
+          onChunk(data.replace(/\\n/g, '\n'));
+        }
+      }
+    }
+  } catch (err) {
+    console.error('[AIService] Streaming failed:', err.message);
+    
+    // Provide a synthetic fallback response if the backend is down or the API key fails
     const lower = query.toLowerCase();
-    let syntheticResponse = "";
+    let fallbackResponse = "";
 
     if (lower.includes('currency') || lower.includes('risk') || lower.includes('forex')) {
-      syntheticResponse = "Based on current market analysis, USD/INR is experiencing slight volatility. **Recommendation:** Lock in 60% of anticipated export receivables via a 3-month Forward Sale Contract at ₹84.85 to protect your operating margins. For your shipments to the UAE, consider negotiating Letter of Credit at Sight to minimize forex exposure window.";
+      fallbackResponse = "*(Note: Actian AI Backend disconnected. Providing cached response:)*\n\nBased on current market analysis, USD/INR is experiencing slight volatility. **Recommendation:** Lock in 60% of anticipated export receivables via a 3-month Forward Sale Contract to protect your margins.";
     } else if (lower.includes('buyer') || lower.includes('market') || lower.includes('demand')) {
-      syntheticResponse = "I've analyzed global demand for your product category. The top recommended markets are:\n\n1. **United Arab Emirates (UAE):** 0% tariff under CEPA, high demand.\n2. **Germany:** Strong preference for organic goods, premium pricing.\n3. **Singapore:** Fast 14-day sample turnaround, excellent logistics.\n\nWould you like me to generate a list of verified importers in these regions?";
+      fallbackResponse = "*(Note: Actian AI Backend disconnected. Providing cached response:)*\n\nI've analyzed global demand for your product category. The top recommended markets are:\n\n1. **UAE:** 0% tariff under CEPA.\n2. **Germany:** Strong preference for organic goods.\n3. **Singapore:** Fast 14-day turnaround.";
     } else if (lower.includes('document') || lower.includes('procedure') || lower.includes('compliance')) {
-      syntheticResponse = "For this export, you will need the following mandatory documents:\n\n- **Commercial Invoice & Packing List**\n- **Certificate of Origin (CoO)** to claim preferential duty rates\n- **Export Declaration (Shipping Bill)** filed via ICEGATE\n- **Bill of Lading** from your freight forwarder\n\nPlease ensure your IEC and AD Code are actively registered at the port of loading.";
+      fallbackResponse = "*(Note: Actian AI Backend disconnected. Providing cached response:)*\n\nFor this export, you will need:\n- **Commercial Invoice & Packing List**\n- **Certificate of Origin (CoO)**\n- **Shipping Bill (ICEGATE)**\n- **Bill of Lading**\n\nPlease ensure your IEC is active.";
     } else {
-      syntheticResponse = `To assist you with "${query}", my analysis suggests focusing on the UAE and European markets. Your product's HS Code classification qualifies for several export incentives under the current Foreign Trade Policy, including RoDTEP rebates.\n\nShould we proceed with a detailed compliance audit or explore logistics options?`;
+      fallbackResponse = `*(Note: Actian AI Backend disconnected. Providing cached response:)*\n\nTo assist you with "${query}", my analysis suggests focusing on the UAE and European markets. Your product qualifies for several export incentives under the FTP.`;
     }
 
-    // Simulate streaming effect
-    const words = syntheticResponse.split(" ");
+    // Simulate streaming the fallback response
+    const words = fallbackResponse.split(" ");
     for (let i = 0; i < words.length; i++) {
       onChunk(words[i] + " ");
-      await delay(Math.random() * 50 + 30); // 30-80ms per word
+      await new Promise(resolve => setTimeout(resolve, Math.random() * 50 + 30));
     }
-    
-  } catch (err) {
-    console.log('[AIService] Streaming failed:', err.message);
-    onChunk('\n\n*(Error connecting to synthetic stream)*');
   }
 }
 

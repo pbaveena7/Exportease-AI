@@ -16,6 +16,7 @@ from app.models.agent_run import AgentRun
 from app.models.agent_event import AgentEvent
 from app.models.citation import Citation
 from app.models.audit_log import AuditLog
+from app.models.synthetic_data import SyntheticDataRecord
 
 __all__ = [
     "User",
@@ -35,4 +36,5 @@ __all__ = [
     "AgentEvent",
     "Citation",
     "AuditLog",
+    "SyntheticDataRecord",
 ]

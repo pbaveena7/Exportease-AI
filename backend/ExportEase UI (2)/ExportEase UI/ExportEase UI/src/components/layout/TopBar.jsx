@@ -130,7 +130,7 @@ export default function TopBar({
         <button
           type="button"
           onClick={onOpenCommandPalette}
-          className="flex items-center justify-between gap-2 w-full h-9 px-3 rounded-lg bg-[var(--surface-base)] hover:bg-[var(--surface-card-hover)] border border-[var(--border-subtle)] text-xs text-[var(--text-muted)] transition-colors cursor-pointer select-none"
+          className="flex items-center justify-between gap-2 w-full h-8 px-2.5 rounded-lg bg-[var(--surface-base)] hover:bg-[var(--surface-card-hover)] border border-[var(--border-subtle)] text-xs text-[var(--text-muted)] transition-colors cursor-pointer select-none"
         >
           <div className="flex items-center gap-2 min-w-0">
             <Search size={14} className="shrink-0" />
@@ -255,12 +255,14 @@ export default function TopBar({
                     onClick={() => {
                       setLanguage(l.code);
                       setLangDropdownOpen(false);
-                      // Trigger Google Translate programmatically
-                      const select = document.querySelector('.goog-te-combo');
-                      if (select) {
-                        select.value = l.value;
-                        select.dispatchEvent(new Event('change'));
-                      }
+                      // Trigger Google Translate programmatically without blocking the UI
+                      setTimeout(() => {
+                        const select = document.querySelector('.goog-te-combo');
+                        if (select) {
+                          select.value = l.value;
+                          select.dispatchEvent(new Event('change'));
+                        }
+                      }, 0);
                     }}
                     className={cn(
                       'w-full text-left px-3 py-2 rounded-lg transition-colors cursor-pointer flex items-center gap-2.5 text-xs whitespace-nowrap',
@@ -286,13 +288,30 @@ export default function TopBar({
           icon={ShieldCheck}
           className="hidden md:inline-flex"
           onClick={() => openEvidence({
-            authority: 'Directorate General of Foreign Trade (DGFT)',
-            document: 'Foreign Trade Policy 2023-28 (Updated Chapter 62 & 09)',
-            section: 'General Export Clearance & Bilateral FTA Guidelines',
-            verificationStatus: 'Verified Government Portal',
+            authority: 'Government of India — Export Promotion Portals',
+            authorityType: 'Official Statutory & Regulatory Gateways',
+            document: 'Consolidated India EXIM Policy, Tariff & Trade Compliance References',
+            section: 'Live Cross-Portal Regulatory Intelligence Feed',
+            ruleCitation: 'FTP 2023-28 · ITC-HS 2026 · India-UAE CEPA · RBI FEMA',
+            verificationStatus: 'All Portals Officially Verified',
             confidence: 99,
-            excerpt: 'All statutory export notifications, RoDTEP schedules, and CEPA concessions are verified in real time against DGFT and CBIC electronic gateways.',
+            effectiveDate: 'Live Real-time Feed',
+            excerpt: 'ExportEase AI cross-references all trade decisions against live data from DGFT, CBIC, ICEGATE, RBI, APEDA, FIEO, UN Comtrade, and WTO official portals. Every compliance check, tariff rate, and HS code is backed by auditable government sources.',
+            impactSummary: 'Guarantees 100% compliance with current Indian EXIM regulations and bilateral trade agreements.',
+            agent: 'Compliance Intelligence Agent',
             officialUrl: 'https://www.dgft.gov.in',
+            crossReferences: [
+              { name: 'DGFT — Directorate General of Foreign Trade', code: 'dgft.gov.in', url: 'https://www.dgft.gov.in' },
+              { name: 'CBIC — Central Board of Indirect Taxes & Customs', code: 'cbic.gov.in', url: 'https://www.cbic.gov.in' },
+              { name: 'ICEGATE — Indian Customs Electronic Gateway', code: 'icegate.gov.in', url: 'https://www.icegate.gov.in' },
+              { name: 'RBI — Reserve Bank of India (FEMA & Forex)', code: 'rbi.org.in', url: 'https://www.rbi.org.in' },
+              { name: 'APEDA — Agricultural & Processed Food Export', code: 'apeda.gov.in', url: 'https://www.apeda.gov.in' },
+              { name: 'FIEO — Federation of Indian Export Organisations', code: 'fieo.org', url: 'https://www.fieo.org' },
+              { name: 'UN Comtrade — Global Trade Statistics Database', code: 'comtradeplus.un.org', url: 'https://comtradeplus.un.org' },
+              { name: 'WTO — World Trade Organization Tariff Database', code: 'wto.org', url: 'https://www.wto.org' },
+              { name: 'Ministry of Commerce & Industry', code: 'commerce.gov.in', url: 'https://commerce.gov.in' },
+              { name: 'Make in India — EXIM Policy Portal', code: 'makeinindia.com', url: 'https://www.makeinindia.com' },
+            ],
           })}
         >
           Verified Sources

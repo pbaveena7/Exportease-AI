@@ -20,11 +20,11 @@ export default function LandingPage() {
   const { isAuthenticated, logout } = useAuth();
 
   const handleStartAnalysis = () => {
-    navigate('/login');
+    navigate(isAuthenticated ? '/dashboard' : '/login');
   };
 
   const handleExplorePlatform = () => {
-    navigate('/dashboard');
+    navigate(isAuthenticated ? '/dashboard' : '/login');
   };
 
   return (
@@ -198,7 +198,7 @@ export default function LandingPage() {
           viewport={{ once: true, margin: '-30px' }}
           transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
         >
-          <Button variant="primary" size="lg" className="w-full sm:w-auto" onClick={() => navigate('/login')}>
+          <Button variant="primary" size="lg" className="w-full sm:w-auto" onClick={() => navigate(isAuthenticated ? '/dashboard' : '/login')}>
             Start Your Export Journey Today
             <ArrowRight size={16} />
           </Button>

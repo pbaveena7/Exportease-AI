@@ -1,14 +1,9 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ShieldCheck, FileCheck, CheckCircle2, Clock, Download, ArrowRight } from 'lucide-react';
-import { Button, Card, Badge, Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '../components/ui';
+import { ShieldCheck, UploadCloud } from 'lucide-react';
+import { Button, Badge, Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '../components/ui';
 import PageHeader from '../components/shared/PageHeader';
-import { useEvidence } from '../context/EvidenceContext';
 
 export default function Certifications() {
-  const navigate = useNavigate();
-  const { openEvidence } = useEvidence();
 
   return (
     <div className="space-y-6 pb-16">
@@ -47,9 +42,12 @@ export default function Certifications() {
                 </Badge>
               </TableCell>
               <TableCell className="text-right">
-                <Button variant="secondary" size="xs" icon={Download}>
-                  Download PDF
-                </Button>
+                <div className="relative inline-block">
+                  <input type="file" className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" accept=".pdf" />
+                  <Button variant="secondary" size="xs" icon={UploadCloud}>
+                    Upload PDF
+                  </Button>
+                </div>
               </TableCell>
             </TableRow>
           ))}

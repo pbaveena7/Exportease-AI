@@ -72,84 +72,14 @@ class ApiClient {
    * Core request method
    */
   async request(endpoint, options = {}) {
-    const url = endpoint.startsWith('http')
-      ? endpoint
-      : `${this.baseUrl}/${endpoint.replace(/^\//, '')}`;
-
-    const headers = {
-      Accept: 'application/json',
-      ...options.headers,
-    };
-
-    // Auto-detect JSON vs FormData
-    const isFormData = options.body instanceof FormData;
-    if (!isFormData && !headers['Content-Type']) {
-      headers['Content-Type'] = 'application/json';
-    }
-
-    // Attach Bearer Token
-    const token = this.getToken();
-    if (token && !headers['Authorization']) {
-      headers['Authorization'] = `Bearer ${token}`;
-    }
-
-    let config = {
-      ...options,
-      headers,
-    };
-
-    try {
-      let response = await fetch(url, config);
-
-      // Handle 401 Unauthorized with token refresh retry
-      if (response.status === 401 && !options._retry && localStorage.getItem('exportease_refresh_token')) {
-        options._retry = true;
-        const newToken = await this.refreshToken();
-        if (newToken) {
-          headers['Authorization'] = `Bearer ${newToken}`;
-          response = await fetch(url, { ...options, headers });
-        }
-      }
-
-      this.isOnline = true;
-
-      // Handle empty or 204 responses
-      if (response.status === 204) {
-        return null;
-      }
-
-      const responseText = await response.text();
-      let responseData;
-      try {
-        responseData = responseText ? JSON.parse(responseText) : {};
-      } catch {
-        responseData = { text: responseText };
-      }
-
-      if (!response.ok) {
-        const errorDetail = responseData?.detail || responseData?.message || response.statusText;
-        const err = new Error(typeof errorDetail === 'string' ? errorDetail : JSON.stringify(errorDetail));
-        err.status = response.status;
-        err.data = responseData;
-        throw err;
-      }
-
-      // Automatically unwrap FastAPI ResponseEnvelope
-      if (responseData && typeof responseData === 'object') {
-        if ('data' in responseData && ('status' in responseData || 'confidence' in responseData)) {
-          // If caller wants raw envelope, it's accessible, else return data directly
-          return responseData.data;
-        }
-      }
-
-      return responseData;
-    } catch (error) {
-      if (error.name === 'TypeError' && error.message.includes('fetch')) {
-        this.isOnline = false;
-        console.warn(`[ExportEase API] Backend unreachable at ${url}. Operating with resilient fallback.`);
-      }
-      throw error;
-    }
+    // FRONTEND-ONLY MOCK MODE
+    // All actual fetch calls are bypassed to detach from backend dependency.
+    // Throwing an error forces all service modules to gracefully degrade
+    // and return their built-in synthetic mock data.
+    const err = new Error("Mock Mode Active");
+    err.status = 503;
+    err.isMockError = true;
+    throw err;
   }
 
   // Convenience HTTP methods

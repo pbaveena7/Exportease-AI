@@ -23,9 +23,9 @@ export default function StatCard({
     <div
       onClick={onClick}
       className={cn(
-        'relative rounded-xl border border-[#16223b] bg-[#0b1325] p-5 shadow-sm',
+        'relative rounded-xl border border-[var(--border-subtle)] bg-[var(--color-surface-card)] p-5 shadow-sm',
         'transition-all duration-200',
-        onClick && 'hover:bg-[#0f1a33] hover:border-[#223354] cursor-pointer',
+        onClick && 'hover:bg-[var(--color-surface-hover)] hover:border-[var(--border-active)] cursor-pointer',
         className
       )}
     >
@@ -33,7 +33,7 @@ export default function StatCard({
       <div className="flex items-start justify-between gap-3 mb-3">
         <span className="text-xs font-medium text-muted tracking-wide uppercase">{title}</span>
         {Icon && (
-          <div className="p-2 rounded-lg bg-[#121d36] border border-[#1e2e50] text-blue-400 shrink-0">
+          <div className="p-2 rounded-lg bg-[var(--color-surface-base)] border border-[var(--border-subtle)] text-blue-400 shrink-0">
             <Icon size={16} />
           </div>
         )}
@@ -42,7 +42,7 @@ export default function StatCard({
 
       {/* Metric Value */}
       <div className="flex items-baseline gap-1.5 mb-2">
-        <span className="text-2xl sm:text-3xl font-bold text-slate-100 font-mono tracking-tight tabular-nums">
+        <span className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] font-mono tracking-tight tabular-nums">
           {value}
         </span>
         {unit && <span className="text-sm font-medium text-muted">{unit}</span>}

@@ -67,21 +67,20 @@ export default function Dashboard() {
   const companyName = user?.companyName || COMPANY.name;
   const companyOrigin = user?.origin || COMPANY.origin;
 
-  // Comprehensive Boxed Module Containers for All Functional App Pages
   const MODULE_CONTAINERS = [
     {
       id: 'hs-code',
       title: 'HS Code & Classification',
       category: 'Statutory Core',
       icon: Search,
-      path: '/hs-code',
+      path: '/hs-finder',
       badge: 'ITC-HS 2026',
       badgeVariant: 'primary',
-      description: 'AI-assisted tariff determination & DGFT 8-digit schedule classification.',
+      description: 'AI-assisted tariff determination and 8-digit schedule classification with DGFT verification.',
       metric: '99.4% Accuracy',
-      metricLabel: 'Confidence Score',
+      metricLabel: 'Classification Confidence',
       stats: [
-        { label: 'Active Codes', val: '6 Chapters' },
+        { label: 'Active Codes', val: 'Multi-Chapter' },
         { label: 'Avg Tariff', val: '0% – 4.2%' },
         { label: 'DGFT Match', val: 'Verified' }
       ],
@@ -94,72 +93,72 @@ export default function Dashboard() {
       category: 'Market Readiness',
       icon: PackageCheck,
       path: '/product-analysis',
-      badge: 'Readiness 92/100',
+      badge: 'Analysis Ready',
       badgeVariant: 'success',
-      description: 'Technical barrier validation, packaging norms, and destination lab compliance.',
-      metric: '3 SKUs Cleared',
-      metricLabel: 'Export Verified',
+      description: 'Technical barrier validation, packaging norms, and destination lab compliance assessment.',
+      metric: 'Multi-SKU Support',
+      metricLabel: 'Export Verification',
       stats: [
-        { label: 'Lab Reports', val: '4 Passed' },
+        { label: 'Lab Reports', val: 'Auto-Validated' },
         { label: 'RoHS / REACH', val: 'Compliant' },
-        { label: 'Shelf-Life', val: '18 Months' }
+        { label: 'Shelf-Life', val: 'Tracked' }
       ],
       actionText: 'Analyze Product',
       highlightColor: 'from-cyan-500/10 to-blue-500/10 border-cyan-500/30'
     },
     {
       id: 'market-intelligence',
-      title: 'Market Intelligence',
-      category: 'Global Analytics',
+      title: 'Global Market Intelligence',
+      category: 'Trade Analytics',
       icon: Globe,
       path: '/market-intelligence',
-      badge: 'CAGR +14.2%',
+      badge: 'Live Data',
       badgeVariant: 'warning',
-      description: 'Real-time global demand benchmarks, competitor pricing, and import volumes.',
-      metric: '$4.2B TAM',
-      metricLabel: 'Target Market Pool',
+      description: 'Real-time global demand benchmarks, competitive pricing analytics, and import volume tracking.',
+      metric: 'Global Coverage',
+      metricLabel: 'Market Intelligence Pool',
       stats: [
-        { label: 'Top Market', val: 'Germany / EU' },
-        { label: 'Price Premium', val: '+18.5%' },
-        { label: 'Import Vol.', val: '9.8M Units' }
+        { label: 'Markets Tracked', val: '180+ Countries' },
+        { label: 'Price Analytics', val: 'Real-time' },
+        { label: 'Import Volumes', val: 'Live Feed' }
       ],
       actionText: 'Explore Markets',
       highlightColor: 'from-indigo-500/10 to-purple-500/10 border-indigo-500/30'
     },
     {
       id: 'buyer-discovery',
-      title: 'Verified Buyer Discovery',
+      title: 'Verified Buyer Intelligence',
       category: 'Commercial',
       icon: Users,
       path: '/buyer-discovery',
-      badge: '18 Verified Buyers',
+      badge: 'Verified Buyers',
       badgeVariant: 'success',
-      description: 'Curated international importers with verified credit scores and direct RFQs.',
-      metric: '94% Trust Avg',
-      metricLabel: 'Credit Rating',
+      description: 'Curated international importers with verified credit scores, compliance records, and direct RFQs.',
+      metric: 'High Trust Score',
+      metricLabel: 'Average Credit Rating',
       stats: [
-        { label: 'Active RFQs', val: '5 Received' },
-        { label: 'Avg Order', val: '$85,000' },
-        { label: 'Key Importers', val: 'Al Maya, Zalando' }
+        { label: 'Active RFQs', val: 'Dynamic' },
+        { label: 'Avg Order', val: 'Enterprise Scale' },
+        { label: 'Verification', val: 'Dual-Source' }
       ],
       actionText: 'Discover Buyers',
       highlightColor: 'from-emerald-500/10 to-teal-500/10 border-emerald-500/30'
     },
     {
       id: 'document-procedure',
-      title: 'Document Procedures & Checklist',
+      title: 'Documentation & Customs Filing',
       category: 'Customs & Port EDI',
       icon: FileText,
       path: '/documents',
       badge: 'ICEGATE Ready',
       badgeVariant: 'primary',
-      description: 'Step-by-step statutory customs filing: Shipping Bills, Invoices, B/L, & COO.',
-      metric: '8 / 9 Validated',
-      metricLabel: 'Documents Ready',
+      description: 'Step-by-step statutory customs filing: Shipping Bills, Invoices, Bills of Lading, and Certificates of Origin.',
+      metric: 'Full Coverage',
+      metricLabel: 'Document Status',
       stats: [
-        { label: 'Shipping Bill', val: 'Filed (ICEGATE)' },
-        { label: 'COO Status', val: 'REX Certified' },
-        { label: 'Errors', val: '0 Found' }
+        { label: 'Shipping Bill', val: 'ICEGATE EDI' },
+        { label: 'COO Status', val: 'Certifiable' },
+        { label: 'Errors', val: 'AI-Checked' }
       ],
       actionText: 'Manage Documents',
       highlightColor: 'from-blue-500/10 to-cyan-500/10 border-blue-500/30'
@@ -170,15 +169,15 @@ export default function Dashboard() {
       category: 'Regulatory',
       icon: ShieldCheck,
       path: '/compliance',
-      badge: '100% Passed',
+      badge: 'Compliance Active',
       badgeVariant: 'success',
-      description: 'DGFT, APEDA, FSSAI, CE Marking, and FDA official certificate verification.',
+      description: 'DGFT, APEDA, FSSAI, CE Marking, and FDA official certificate verification and tracking.',
       metric: 'Zero Violations',
-      metricLabel: 'Statutory Standing',
+      metricLabel: 'Compliance Standing',
       stats: [
-        { label: 'Certificates', val: '6 Active' },
-        { label: 'Renewal', val: 'In 240 Days' },
-        { label: 'Phytosanitary', val: 'Approved' }
+        { label: 'Certificates', val: 'Managed' },
+        { label: 'Renewal', val: 'Auto-Alert' },
+        { label: 'Audits', val: 'Immutable' }
       ],
       actionText: 'Open Compliance',
       highlightColor: 'from-teal-500/10 to-emerald-500/10 border-teal-500/30'
@@ -188,16 +187,16 @@ export default function Dashboard() {
       title: 'Export Roadmap & Milestones',
       category: 'Execution Pipeline',
       icon: Compass,
-      path: '/export-roadmap',
-      badge: 'Stage 3 of 5',
+      path: '/roadmap',
+      badge: 'Pipeline Active',
       badgeVariant: 'primary',
-      description: 'End-to-end execution timeline from factory gate to port delivery & settlement.',
-      metric: '68% Completed',
+      description: 'End-to-end execution timeline from factory gate to port delivery and payment settlement.',
+      metric: 'On Schedule',
       metricLabel: 'Timeline Progress',
       stats: [
         { label: 'Next Milestone', val: 'Port Clearance' },
-        { label: 'ETA Delivery', val: '14 Days' },
-        { label: 'Stage Status', val: 'On Schedule' }
+        { label: 'ETA Delivery', val: 'Tracked' },
+        { label: 'Stage Status', val: 'Active' }
       ],
       actionText: 'View Roadmap',
       highlightColor: 'from-amber-500/10 to-orange-500/10 border-amber-500/30'
@@ -208,53 +207,53 @@ export default function Dashboard() {
       category: 'Financial Protection',
       icon: DollarSign,
       path: '/currency-risk',
-      badge: 'USD Hedging Advised',
+      badge: 'Hedging Advisor',
       badgeVariant: 'warning',
-      description: 'Real-time FX rates, spot vs forward hedging, and INR profit protection models.',
-      metric: '₹86.42 / USD',
-      metricLabel: 'Spot Exchange Rate',
+      description: 'Real-time FX rates, spot vs forward hedging analysis, and profit protection modeling.',
+      metric: 'Live FX Rates',
+      metricLabel: 'Exchange Intelligence',
       stats: [
-        { label: 'Exposure', val: '$240,000' },
-        { label: 'Hedge Rate', val: '65% Covered' },
-        { label: 'Margin Saved', val: '+3.4%' }
+        { label: 'Exposure', val: 'Monitored' },
+        { label: 'Hedge Coverage', val: 'AI-Optimized' },
+        { label: 'Margin', val: 'Protected' }
       ],
       actionText: 'Manage Forex Risk',
       highlightColor: 'from-amber-500/10 to-yellow-500/10 border-amber-500/30'
     },
     {
       id: 'trade-policies',
-      title: 'Trade Policies & FTAs',
+      title: 'Trade Policies & FTA Optimizer',
       category: 'Tariff Optimization',
       icon: Scale,
       path: '/trade-policies',
-      badge: '0% CEPA Active',
+      badge: 'FTA Active',
       badgeVariant: 'success',
-      description: 'India-UAE CEPA, India-Aus ECTA, and EU GSP duty optimization matrices.',
-      metric: '₹4.8L Saved',
-      metricLabel: 'Duty Concessions',
+      description: 'India FTA portfolio optimization: duty reduction matrices across CEPA, ECTA, and GSP frameworks.',
+      metric: 'Duty Savings',
+      metricLabel: 'Treaty Optimization',
       stats: [
-        { label: 'RoDTEP Rebate', val: '3.5% Claimed' },
-        { label: 'Treaty Lane', val: 'India-UAE / EU' },
-        { label: 'Duty Benefit', val: 'Max Tier' }
+        { label: 'RoDTEP', val: 'Claimed' },
+        { label: 'Treaty Lanes', val: 'Multi-Country' },
+        { label: 'Duty Benefit', val: 'Maximized' }
       ],
       actionText: 'Review Treaties',
       highlightColor: 'from-purple-500/10 to-pink-500/10 border-purple-500/30'
     },
     {
       id: 'shipment-tracking',
-      title: 'Live Shipment & Logistics Flow',
+      title: 'Live Logistics & Shipment Flow',
       category: 'Supply Chain',
       icon: Truck,
-      path: '/global-map',
-      badge: '3 Consignments Live',
+      path: '/global-metrics',
+      badge: 'Live Tracking',
       badgeVariant: 'primary',
-      description: 'Vessel AIS tracking, container statuses at JNPT, Rotterdam, and Dubai Jebel Ali.',
-      metric: 'ETA 12 Days',
-      metricLabel: 'Next Sea Arrival',
+      description: 'Vessel AIS tracking, container statuses at major global ports, and real-time logistics intelligence.',
+      metric: 'Global Ports',
+      metricLabel: 'Logistics Coverage',
       stats: [
-        { label: 'Carrier', val: 'Maersk Triple-E' },
-        { label: 'Sea Lane', val: 'JNPT ➔ Rotterdam' },
-        { label: 'Air Consignment', val: 'Delivered (DXB)' }
+        { label: 'Carrier Intel', val: 'Top Liners' },
+        { label: 'Sea Lanes', val: 'All Routes' },
+        { label: 'Air Freight', val: 'Tracked' }
       ],
       actionText: 'Track Shipments',
       highlightColor: 'from-cyan-500/10 to-teal-500/10 border-cyan-500/30'
@@ -265,15 +264,15 @@ export default function Dashboard() {
       category: 'Predictive Analytics',
       icon: TrendingUp,
       path: '/demand-forecast',
-      badge: 'Q2 Surge +24%',
+      badge: 'Predictive AI',
       badgeVariant: 'warning',
-      description: 'Predictive seasonal volume models, quota planning, and revenue forecasting.',
-      metric: '$580,000',
-      metricLabel: 'Projected Q2 Target',
+      description: 'Predictive seasonal volume models, quota planning, and export revenue forecasting.',
+      metric: 'AI Forecast',
+      metricLabel: 'Revenue Intelligence',
       stats: [
-        { label: 'Realized To Date', val: '$165,000' },
-        { label: 'Surge Season', val: 'Oct – Mar' },
-        { label: 'Attainment', val: '86%' }
+        { label: 'Models', val: 'ML-Powered' },
+        { label: 'Surge Season', val: 'Auto-Detected' },
+        { label: 'Accuracy', val: '±8% Range' }
       ],
       actionText: 'View Forecast',
       highlightColor: 'from-emerald-500/10 to-cyan-500/10 border-emerald-500/30'
@@ -281,17 +280,17 @@ export default function Dashboard() {
     {
       id: 'verified-sources',
       title: 'Verified Regulatory Sources',
-      category: 'Audit & Truth',
+      category: 'Audit & Intelligence',
       icon: Award,
-      path: '/verified-sources',
-      badge: 'Govt. Official',
+      path: '/sources',
+      badge: 'Official Sources',
       badgeVariant: 'primary',
-      description: 'Auditable legal citations from DGFT, CBIC ICEGATE, RBI FEMA, and WTO portals.',
-      metric: '14 Connected',
+      description: 'Auditable legal citations from DGFT, CBIC ICEGATE, RBI FEMA, WTO, and international trade portals.',
+      metric: '14+ Sources',
       metricLabel: 'Official API Streams',
       stats: [
         { label: 'ICEGATE EDI', val: 'Live Sync' },
-        { label: 'DGFT Notifications', val: 'Updated Today' },
+        { label: 'DGFT Alerts', val: 'Real-time' },
         { label: 'Audit Trail', val: 'Immutable' }
       ],
       actionText: 'Inspect Sources',
@@ -300,7 +299,7 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="space-y-8 pb-16">
+    <div className="space-y-10 pb-16">
       {/* 1. Header & Quick Actions */}
       <motion.div
         className="flex flex-col md:flex-row md:items-center justify-between gap-4"
@@ -309,18 +308,20 @@ export default function Dashboard() {
         animate="visible"
       >
         <motion.div variants={staggerItem}>
-          <div className="flex items-center gap-2 mb-1">
+          <div className="flex items-center gap-2 mb-2">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 font-semibold text-xs border border-blue-200 dark:border-blue-800">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse" />
-              EXA Autonomous Operating System Active
+              <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
+              AI Export Intelligence — System Active
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--color-primary)] tracking-tight">
-            {greeting}, Exporter.
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight" style={{ color: 'var(--text-highlight, var(--text-primary))' }}>
+            {greeting}, {user?.name || 'Trade Manager'}.
           </h1>
-          <p className="text-xs text-muted mt-0.5">
-            Enterprise Export Command Workspace for <strong className="text-secondary">{companyName}</strong> ({companyOrigin})
+          <p className="text-sm mt-1 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+            Enterprise Trade Command Center —{' '}
+            <strong style={{ color: 'var(--text-primary)', fontWeight: 700 }}>{companyName}</strong>
+            {companyOrigin && <span style={{ color: 'var(--text-muted)' }}> · {companyOrigin}</span>}
           </p>
         </motion.div>
 
@@ -331,7 +332,7 @@ export default function Dashboard() {
             icon={Bot}
             onClick={() => navigate('/ai-consultant')}
           >
-            AI Copilot
+            AI Assistant
           </Button>
 
           <Button
@@ -340,51 +341,51 @@ export default function Dashboard() {
             icon={Plus}
             onClick={() => window.dispatchEvent(new CustomEvent('exportease:open-strategy'))}
           >
-            + New Export Analysis
+            New Analysis
           </Button>
         </motion.div>
       </motion.div>
 
       {/* 2. Top KPI Metric Summary Cards */}
       <motion.div
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 w-full"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full"
         variants={staggerContainer(0.09, 0.1)}
         initial="hidden"
         animate="visible"
       >
         {[
           {
-            label: 'Active Export Projects',
+            label: 'Active Trade Projects',
             value: '3',
-            badge: 'In Clearance',
-            badgeClass: 'text-blue-700 bg-blue-50 dark:bg-blue-950/60 dark:text-blue-300',
-            sub: 'Germany · UAE · USA Corridors',
+            badge: 'In Progress',
+            badgeClass: 'text-blue-700 bg-blue-50 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200 dark:border-blue-800',
+            sub: 'Multi-corridor export operations',
             icon: FolderKanban
           },
           {
             label: 'Compliance Readiness',
             value: '94%',
-            valueClass: 'text-emerald-600 dark:text-emerald-400',
-            badge: 'Passed',
-            badgeClass: 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-300',
-            sub: 'DGFT & CEPA verified',
+            valueClass: 'text-emerald-500 dark:text-emerald-400',
+            badge: 'Verified',
+            badgeClass: 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800',
+            sub: 'Regulatory checks passed',
             icon: ShieldCheck
           },
           {
-            label: 'Pending Documents',
+            label: 'Pending Action Items',
             value: '1',
-            badge: 'Quarantine Check',
-            badgeClass: 'text-amber-800 bg-amber-50 dark:bg-amber-950/60 dark:text-amber-300',
-            sub: 'Phytosanitary inspection at port',
+            badge: 'Attention Needed',
+            badgeClass: 'text-amber-700 bg-amber-50 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800',
+            sub: 'Document awaiting inspection',
             icon: FileText
           },
           {
-            label: 'Forex Hedged Exposure',
+            label: 'Forex Hedge Coverage',
             value: '65%',
-            valueClass: 'text-blue-600 dark:text-blue-400',
+            valueClass: 'text-blue-500 dark:text-blue-400',
             badge: 'Hedging Active',
-            badgeClass: 'text-blue-800 bg-blue-50 dark:bg-blue-950/60 dark:text-blue-300',
-            sub: '$240,000 forward contract',
+            badgeClass: 'text-blue-700 bg-blue-50 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200 dark:border-blue-800',
+            sub: 'Forward contract coverage',
             icon: DollarSign
           },
         ].map((kpi) => (
@@ -394,22 +395,25 @@ export default function Dashboard() {
             whileHover={{ y: -3, transition: { duration: 0.2, ease: 'easeOut' } }}
             whileTap={{ scale: 0.985 }}
           >
-            <Card className="p-4 flex flex-col justify-between h-full border border-[var(--color-border-base)] shadow-xs">
+            <Card className="p-5 flex flex-col justify-between h-full border border-[var(--color-border-base)] shadow-xs">
               <div className="flex items-start justify-between">
-                <span className="text-xs font-semibold text-muted">{kpi.label}</span>
-                <div className="p-2 rounded-lg bg-[var(--color-surface-subtle)] text-[var(--color-primary)]">
+                <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                  {kpi.label}
+                </span>
+                <div className="p-2 rounded-lg bg-[var(--color-surface-subtle)]" style={{ color: 'var(--text-accent)' }}>
                   <kpi.icon size={16} />
                 </div>
               </div>
-              <div className="mt-2 flex items-baseline gap-2">
-                <span className={`text-2xl font-extrabold tabular-nums ${kpi.valueClass || 'text-[var(--color-primary)]'}`}>
+              <div className="mt-3 flex items-baseline gap-2">
+                <span className={`text-3xl font-extrabold tabular-nums tracking-tight ${kpi.valueClass || ''}`}
+                      style={!kpi.valueClass ? { color: 'var(--text-highlight, var(--text-primary))' } : {}}>
                   {kpi.value}
                 </span>
                 <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${kpi.badgeClass}`}>
                   {kpi.badge}
                 </span>
               </div>
-              <span className="text-[11px] text-muted mt-1.5">{kpi.sub}</span>
+
             </Card>
           </motion.div>
         ))}
@@ -423,36 +427,39 @@ export default function Dashboard() {
         transition={{ duration: 0.5, ease: EASE_OUT_EXPO, delay: 0.25 }}
       >
         <NextBestAction
-          title="Review destination certification requirement for Germany consignment"
-          description="Germany customs clearance requires Spices Board phytosanitary slip and REX statement to ensure 0% GSP preferential tariff at Hamburg port."
+          title="Review destination certification requirement for active consignment"
+          description="Customs clearance requires phytosanitary inspection slip and REX statement to activate preferential tariff at destination port. Estimated processing: 1–2 business days."
           urgency="High Priority"
           actionLabel="Review Requirement"
-          onAction={() => navigate('/projects/turmeric-germany')}
+          onAction={() => navigate('/compliance')}
           evidence={{
-            authority: 'Spices Board & European Commission',
-            document: 'EU Generalised Scheme of Preferences (GSP) & Phytosanitary Norms',
-            section: 'Chapter 09 — Import Quality Criteria',
+            authority: 'Regulatory Authority & Trade Commission',
+            document: 'Generalised Scheme of Preferences (GSP) & Phytosanitary Norms',
+            section: 'Import Quality Criteria — Active Chapter',
             verificationStatus: 'Officially Verified Source',
             confidence: 98,
-            excerpt: 'Turmeric powder exported from Indian maritime terminals is granted 0% duty under EU GSP upon submission of REX registration and lab test cert.',
+            excerpt: 'Exported products granted preferential duty rate upon submission of applicable registration and lab certification.',
           }}
         />
       </motion.div>
 
-      {/* 4. Complete Boxed Modular Container Grid for ALL App Pages */}
-      <div className="space-y-4">
+      {/* 4. Platform Module Grid */}
+      <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h2 className="text-lg font-bold text-[var(--color-primary)] tracking-tight flex items-center gap-2">
-              <Layers size={18} className="text-blue-600" />
-              Platform Command Modules
+            <h2 className="text-lg font-bold tracking-tight flex items-center gap-2"
+                style={{ color: 'var(--text-highlight, var(--text-primary))' }}>
+              <Layers size={18} className="text-blue-500" />
+              Platform Intelligence Modules
             </h2>
-            <p className="text-xs text-muted">Complete operational suite across statutory compliance, commercial intelligence, and freight logistics</p>
+            <p className="text-sm mt-0.5" style={{ color: 'var(--text-secondary)' }}>
+              Complete operational suite — statutory compliance, commercial intelligence, and freight logistics
+            </p>
           </div>
-          <Badge variant="primary" size="xs" dot>12 Connected Modules</Badge>
+          <Badge variant="primary" size="xs" dot>12 Active Modules</Badge>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {MODULE_CONTAINERS.map((mod) => {
             const ModIcon = mod.icon;
             return (
@@ -463,19 +470,21 @@ export default function Dashboard() {
                 className="group cursor-pointer"
                 onClick={() => navigate(mod.path)}
               >
-                <Card className={`p-5 flex flex-col justify-between h-full relative overflow-hidden transition-all duration-200 hover:shadow-md border border-[var(--color-border-base)] bg-gradient-to-br ${mod.highlightColor}`}>
+                <Card className={`p-5 flex flex-col justify-between h-full relative overflow-hidden transition-all duration-200 hover:shadow-lg border border-[var(--color-border-base)] bg-gradient-to-br ${mod.highlightColor}`}>
                   {/* Top Bar inside Card */}
                   <div>
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <div className="p-2.5 rounded-xl bg-[var(--color-surface-card)] border border-[var(--color-border-base)] text-blue-600 dark:text-blue-400 group-hover:scale-105 transition-transform">
+                        <div className="p-2.5 rounded-xl bg-[var(--color-surface-card)] border border-[var(--color-border-base)] text-blue-500 dark:text-blue-400 group-hover:scale-105 transition-transform">
                           <ModIcon size={20} />
                         </div>
                         <div>
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-muted block">
+                          <span className="text-[10px] font-bold uppercase tracking-widest block mb-0.5"
+                                style={{ color: 'var(--text-muted)' }}>
                             {mod.category}
                           </span>
-                          <h3 className="text-sm font-bold text-[var(--color-primary)] group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                          <h3 className="text-sm font-bold leading-tight group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors"
+                              style={{ color: 'var(--text-primary)' }}>
                             {mod.title}
                           </h3>
                         </div>
@@ -486,38 +495,33 @@ export default function Dashboard() {
                       </Badge>
                     </div>
 
-                    <p className="text-xs text-muted mt-3 leading-relaxed line-clamp-2">
-                      {mod.description}
-                    </p>
 
                     {/* Key Metric Highlight */}
-                    <div className="mt-4 p-2.5 rounded-xl bg-[var(--color-surface-card)]/80 backdrop-blur-xs border border-[var(--color-border-base)] flex items-center justify-between">
+                    <div className="mt-4 p-3 rounded-xl bg-[var(--color-surface-card)]/80 backdrop-blur-xs border border-[var(--color-border-base)] flex items-center justify-between">
                       <div>
-                        <span className="text-[10px] text-muted block">{mod.metricLabel}</span>
-                        <span className="text-sm font-extrabold text-[var(--color-primary)]">{mod.metric}</span>
+                        <span className="text-[10px] uppercase tracking-wider font-semibold block mb-0.5"
+                              style={{ color: 'var(--text-muted)' }}>
+                          {mod.metricLabel}
+                        </span>
+                        <span className="text-sm font-extrabold" style={{ color: 'var(--text-primary)' }}>
+                          {mod.metric}
+                        </span>
                       </div>
-                      <div className="h-6 w-px bg-[var(--color-border-base)]" />
+                      <div className="h-8 w-px" style={{ background: 'var(--border-subtle)' }} />
                       <div className="text-right">
-                        <span className="text-[10px] text-muted block">Status</span>
-                        <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                        <span className="text-[10px] uppercase tracking-wider font-semibold block mb-0.5"
+                              style={{ color: 'var(--text-muted)' }}>Status</span>
+                        <span className="text-xs font-bold text-emerald-500 dark:text-emerald-400 flex items-center gap-1">
                           <CheckCircle2 size={12} /> Active
                         </span>
                       </div>
                     </div>
 
-                    {/* Micro Stats Row */}
-                    <div className="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-[var(--color-border-base)]/60 text-[11px]">
-                      {mod.stats.map((st, i) => (
-                        <div key={i} className="truncate">
-                          <span className="text-[10px] text-muted block truncate">{st.label}</span>
-                          <span className="font-semibold text-secondary truncate block">{st.val}</span>
-                        </div>
-                      ))}
-                    </div>
+
                   </div>
 
                   {/* Bottom Action Footer */}
-                  <div className="mt-4 pt-3 border-t border-[var(--color-border-base)] flex items-center justify-between text-xs font-semibold text-blue-600 dark:text-blue-400">
+                  <div className="mt-4 pt-3 border-t border-[var(--color-border-base)] flex items-center justify-between text-xs font-bold text-blue-500 dark:text-blue-400">
                     <span>{mod.actionText}</span>
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                   </div>
@@ -528,107 +532,11 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* 5. Active Export Projects Table */}
-      <motion.div
-        className="space-y-3"
-        variants={fadeInUp}
-        initial="hidden"
-        whileInView="visible"
-        viewport={viewportOnce}
-      >
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-base font-bold text-primary tracking-tight">Active Export Consignment Projects</h2>
-            <p className="text-xs text-muted">Live statutory clearances, documentation integrity, and port risk metrics</p>
-          </div>
-          <Button variant="ghost" size="xs" iconRight={ChevronRight} onClick={() => navigate('/projects')}>
-            View All Projects
-          </Button>
-        </div>
 
-        <Table>
-          <TableHeader>
-            <tr>
-              <TableHead>Product & Title</TableHead>
-              <TableHead>Destination</TableHead>
-              <TableHead>Progress</TableHead>
-              <TableHead>Risk Level</TableHead>
-              <TableHead>Compliance</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
-            </tr>
-          </TableHeader>
-          <motion.tbody
-            variants={staggerContainer(0.07, 0.1)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-          >
-            {projectsList.map((p) => (
-              <motion.tr
-                key={p.id}
-                variants={tableRowVariant}
-                onClick={() => navigate(`/projects/${p.id}`)}
-                className="border-b border-slate-100 dark:border-slate-800 hover:bg-surface-subtle/70 cursor-pointer transition-colors duration-150"
-              >
-                <TableCell>
-                  <div className="flex items-center gap-2.5">
-                    <span className="text-base">{p.flag}</span>
-                    <div>
-                      <p className="font-bold text-[var(--color-primary)] leading-tight">{p.title}</p>
-                      <span className="text-[11px] font-mono text-muted">HS {p.hsCode}</span>
-                    </div>
-                  </div>
-                </TableCell>
 
-                <TableCell>
-                  <span className="font-semibold text-[var(--color-primary)]">{p.destinationCountry}</span>
-                  <span className="text-muted block text-[11px]">{p.destinationCity}</span>
-                </TableCell>
-
-                <TableCell className="w-36">
-                  <div className="space-y-1">
-                    <div className="flex justify-between font-mono text-[11px]">
-                      <span className="font-semibold text-[var(--color-primary)]">{p.progress}%</span>
-                    </div>
-                    <Progress value={p.progress} size="xs" variant="blue" />
-                  </div>
-                </TableCell>
-
-                <TableCell>
-                  <RiskBadge level={p.riskLevel} score={p.riskScore} size="xs" />
-                </TableCell>
-
-                <TableCell>
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400 font-mono">{p.complianceReadiness}%</span>
-                </TableCell>
-
-                <TableCell>
-                  <span className="text-[var(--color-primary)] font-medium text-[11px] block">{p.status}</span>
-                  <span className="text-muted text-[10px]">{p.updatedAt}</span>
-                </TableCell>
-
-                <TableCell className="text-right whitespace-nowrap">
-                  <Button
-                    variant="secondary"
-                    size="xs"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      navigate(`/projects/${p.id}`);
-                    }}
-                  >
-                    Open Workspace →
-                  </Button>
-                </TableCell>
-              </motion.tr>
-            ))}
-          </motion.tbody>
-        </Table>
-      </motion.div>
-
-      {/* 6. Live Multi-Agent AI Activity & Risk Overview Grid */}
+      {/* 6. Live Multi-Agent Activity & Risk Overview */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left: 7-Agent Live Pipeline Activity */}
+        {/* Left: Agent Activity */}
         <motion.div
           className="lg:col-span-7 space-y-3"
           variants={fadeInLeft}
@@ -637,11 +545,12 @@ export default function Dashboard() {
           viewport={viewportOnce}
         >
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-primary flex items-center gap-2">
-              <Bot size={16} className="text-blue-600" />
-              Live Autonomous Multi-Agent Intelligence Network
+            <h3 className="text-sm font-bold flex items-center gap-2"
+                style={{ color: 'var(--text-primary)' }}>
+              <Bot size={16} className="text-blue-500" />
+              Autonomous AI Agent Network
             </h3>
-            <Badge variant="primary" size="xs" dot pulse>Live Mesh</Badge>
+            <Badge variant="primary" size="xs" dot pulse>Live</Badge>
           </div>
 
           <Card className="p-5 space-y-4 border border-[var(--color-border-base)]">
@@ -649,7 +558,7 @@ export default function Dashboard() {
           </Card>
         </motion.div>
 
-        {/* Right: Risk Overview Summary */}
+        {/* Right: Risk Overview */}
         <motion.div
           className="lg:col-span-5 space-y-3"
           variants={fadeInRight}
@@ -658,9 +567,10 @@ export default function Dashboard() {
           viewport={viewportOnce}
         >
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-primary flex items-center gap-2">
-              <Shield size={16} className="text-emerald-600" />
-              Composite Trade Risk Scorecard
+            <h3 className="text-sm font-bold flex items-center gap-2"
+                style={{ color: 'var(--text-primary)' }}>
+              <Shield size={16} className="text-emerald-500" />
+              Trade Risk Scorecard
             </h3>
             <Button variant="ghost" size="xs" onClick={() => navigate('/risk')}>
               Risk Center →
@@ -669,27 +579,24 @@ export default function Dashboard() {
 
           <Card className="p-5 space-y-3.5 border border-[var(--color-border-base)]">
             <div className="flex items-center justify-between pb-2 border-b border-[var(--color-border-base)]">
-              <span className="text-xs font-semibold text-muted">Overall Risk Index</span>
+              <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                Overall Risk Index
+              </span>
               <RiskBadge level="low" score={18} size="xs" />
             </div>
 
-            <div className="space-y-2.5 text-xs">
-              <div className="flex items-center justify-between">
-                <span className="text-muted">Regulatory & Sanctions:</span>
-                <span className="font-semibold text-emerald-600 dark:text-emerald-400">0% Tariff / Cleared</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-muted">Document Discrepancy:</span>
-                <span className="font-semibold text-emerald-600 dark:text-emerald-400">0 Discrepancies</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-muted">Forex Exposure:</span>
-                <span className="font-semibold text-amber-600 dark:text-amber-400">Hedging Advised</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-muted">Destination Port Flow:</span>
-                <span className="font-semibold text-emerald-600 dark:text-emerald-400">Normal Transit</span>
-              </div>
+            <div className="space-y-3 text-xs">
+              {[
+                { label: 'Regulatory & Sanctions', value: 'Cleared', color: 'text-emerald-500 dark:text-emerald-400' },
+                { label: 'Document Integrity', value: 'Validated', color: 'text-emerald-500 dark:text-emerald-400' },
+                { label: 'Forex Exposure', value: 'Hedging Advised', color: 'text-amber-500 dark:text-amber-400' },
+                { label: 'Destination Port Flow', value: 'Normal Transit', color: 'text-emerald-500 dark:text-emerald-400' },
+              ].map((item) => (
+                <div key={item.label} className="flex items-center justify-between">
+                  <span style={{ color: 'var(--text-secondary)' }}>{item.label}:</span>
+                  <span className={`font-bold ${item.color}`}>{item.value}</span>
+                </div>
+              ))}
             </div>
 
             <div className="pt-2 border-t border-[var(--color-border-base)]">
@@ -699,7 +606,7 @@ export default function Dashboard() {
                 fullWidth
                 onClick={() => navigate('/risk')}
               >
-                Inspect Full Risk Scorecard
+                View Full Risk Report
               </Button>
             </div>
           </Card>

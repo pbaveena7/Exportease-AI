@@ -3,16 +3,15 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   TrendingUp, Sparkles, Globe, ShieldCheck, ArrowRight,
-  SlidersHorizontal, Calendar, Zap, AlertTriangle, Layers,
-  ChevronRight, ArrowUpRight, BarChart3, HelpCircle, CheckCircle2
+  SlidersHorizontal, ChevronRight, CheckCircle2
 } from 'lucide-react';
 import {
-  ResponsiveContainer, AreaChart, Area, Line, XAxis, YAxis,
+  ResponsiveContainer, AreaChart, Area, XAxis, YAxis,
   CartesianGrid, Tooltip as RechartsTooltip, Legend
 } from 'recharts';
 
 import {
-  Button, Card, CardHeader, CardFooter, Badge, Progress
+  Button, Card, Badge, Progress
 } from '../components/ui';
 import { StatCard, ChartCard } from '../components/dashboard';
 import PageHeader from '../components/shared/PageHeader';
@@ -87,7 +86,7 @@ export default function DemandForecast() {
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-2xl border border-indigo-500/30 bg-gradient-to-r from-[#0c122e] via-[#0e163b] to-[#090f24] p-5 sm:p-6 shadow-xl relative overflow-hidden"
+        className="rounded-2xl border border-[var(--border-active)] bg-[var(--color-surface-card)] p-5 sm:p-6 shadow-xl relative overflow-hidden"
       >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
           <div className="flex items-start gap-4">
@@ -112,7 +111,7 @@ export default function DemandForecast() {
               {/* Key Drivers */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
                 {DEMAND_AI_INSIGHT.drivers.map((driver, idx) => (
-                  <div key={idx} className="p-2.5 rounded-xl bg-[#060a14]/60 border border-indigo-500/20 flex items-start gap-2">
+                  <div key={idx} className="p-2.5 rounded-xl bg-[var(--color-surface-base)] border border-[var(--border-subtle)] flex items-start gap-2">
                     <CheckCircle2 size={13} className="text-emerald-400 shrink-0 mt-0.5" />
                     <span className="text-[11px] text-secondary leading-tight">{driver}</span>
                   </div>
@@ -199,8 +198,8 @@ export default function DemandForecast() {
                     const low = payload.find((p) => p.dataKey === 'lower')?.value;
 
                     return (
-                      <div className="p-3.5 rounded-xl border border-[#1e2f52] bg-[#0a1226]/95 backdrop-blur-xl shadow-2xl text-xs space-y-1.5 min-w-[170px]">
-                        <p className="font-bold text-primary border-b border-[#16233d] pb-1 font-mono">{label}</p>
+                      <div className="p-3.5 rounded-xl border border-[var(--border-medium)] bg-[var(--color-surface-raised)]/95 backdrop-blur-xl shadow-2xl text-xs space-y-1.5 min-w-[170px]">
+                        <p className="font-bold text-[var(--text-primary)] border-b border-[var(--border-subtle)] pb-1 font-mono">{label}</p>
                         {hist !== null && hist !== undefined && (
                           <div className="flex items-center justify-between gap-3 text-blue-400">
                             <span>Historical Actual:</span>
@@ -276,7 +275,7 @@ export default function DemandForecast() {
 
       {/* ── 5-Country Market Comparison Matrix ─────────────────── */}
       <div className="space-y-4">
-        <div className="flex items-center justify-between border-b border-[#16233d] pb-3">
+        <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
           <div>
             <h3 className="text-sm font-bold text-slate-100 flex items-center gap-2">
               <SlidersHorizontal size={16} className="text-blue-400" />
@@ -296,7 +295,7 @@ export default function DemandForecast() {
                 key={m.id}
                 variant={isSelected ? 'elevated' : 'interactive'}
                 className={`p-4 flex flex-col justify-between gap-3.5 ${
-                  isSelected ? 'border-blue-500/60 bg-[#0f1b36]' : ''
+                  isSelected ? 'border-[var(--border-active)] bg-[var(--color-surface-hover)]' : ''
                 }`}
                 onClick={() => setSelectedMarketId(m.id)}
               >
