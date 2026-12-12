@@ -1,0 +1,86 @@
+.tabs-container {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs-container::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Variant: Pills */
+.tabs-pills .tab-btn {
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  background: transparent;
+}
+.tabs-pills .tab-btn:hover:not(:disabled) {
+  color: var(--text-primary);
+  background: var(--bg-surface-elevated);
+}
+.tabs-pills .tab-active {
+  color: #ffffff;
+  background: var(--primary-600) !important;
+  box-shadow: 0 2px 10px var(--primary-glow);
+}
+
+/* Variant: Segmented */
+.tabs-segmented {
+  background: var(--bg-surface-elevated);
+  padding: 4px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+}
+.tabs-segmented .tab-btn {
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+}
+.tabs-segmented .tab-btn:hover:not(:disabled) {
+  color: var(--text-primary);
+}
+.tabs-segmented .tab-active {
+  background: var(--bg-surface);
+  color: var(--text-primary) !important;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Variant: Underline */
+.tabs-underline {
+  border-bottom: 1px solid var(--border-subtle);
+  gap: var(--space-6);
+}
+.tabs-underline .tab-btn {
+  padding: 12px 4px;
+  color: var(--text-secondary);
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+}
+.tabs-underline .tab-btn:hover:not(:disabled) {
+  color: var(--text-primary);
+}
+.tabs-underline .tab-active {
+  color: var(--primary-400) !important;
+  border-bottom-color: var(--primary-400);
+}
+
+.tab-badge {
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface-active);
+  color: var(--text-primary);
+}

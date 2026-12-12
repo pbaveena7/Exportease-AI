@@ -1,0 +1,107 @@
+.progress-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.progress-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.progress-label {
+  color: var(--text-secondary);
+}
+
+.progress-value {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+
+.progress-track {
+  width: 100%;
+  background: var(--bg-surface-elevated);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-track-sm { height: 6px; }
+.progress-track-md { height: 10px; }
+.progress-track-lg { height: 14px; }
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.progress-fill-primary {
+  background: linear-gradient(90deg, var(--primary-600), var(--accent-cyan));
+}
+.progress-fill-success {
+  background: linear-gradient(90deg, #10b981, #34d399);
+}
+.progress-fill-warning {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+.progress-fill-danger {
+  background: linear-gradient(90deg, #ef4444, #f87171);
+}
+.progress-fill-agent {
+  background: var(--agent-gradient);
+}
+
+.progress-animated {
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+/* Circular progress */
+.circular-progress-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circular-svg {
+  transform: rotate(-90deg);
+}
+
+.circular-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.circular-percentage {
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.circular-label {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.circular-sublabel {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
